@@ -49,20 +49,19 @@ None added in Phase A.1 (all 24 entries preserved and audited).
 - **A8 (Smaller corrections):** Done — Wyss-Coray `"in one organ"`, Evo 2 DNA language model wording, XPRIZE Healthspan promoted to `Established` + Aug 11, 2026 finalist news URL, FutureHouse *Nature* DOI added.
 - **B (Primer & README):** Done — Replaced tag-rubric block with single link to `UPDATE_SPEC.md §3`; applied all authorized §A fixes and restored all 8 verified facts; updated `README.md` to remove `"primary-source"` description of `keyFacts` and `"§1–§6 kept stable"`.
 - **C (Viewer fixes):** Done — All 9 items implemented in `index.html`: `Promise.allSettled` partial load + conditional `file://` messaging + hide empty state on error; non-array banner + visible `data error` chip & `console.warn` for malformed baseline entries; `Last Updated` computed strictly from `log.json`; import validation/confirm/reset/collision prefixing; keyboard-reachable `<button>` for Import JSON; modal focus move/trap/restore; Markdown `|` and newline escaping; `▸`/`▾` fact-drawer indicators; `<noscript>` fallback.
-- **D (Report & Validator):** `UPDATE_REPORT.md` written; `scripts/validate.py` and `UPDATE_SPEC.md` v1.1 were not yet present in the repo (see Open Questions).
+- **D (Report & Validator):** Done — `UPDATE_SPEC.md` v1.1, `scripts/validate.py`, and `.github/workflows/validate.yml` installed; `python -I scripts/validate.py . --primer-base HEAD` passed with **0 errors**.
 
 ## Verification results
-- **Validator status:** `scripts/validate.py` is not yet committed in the repository, so `python3 -I scripts/validate.py . --primer-base HEAD` could not be executed yet. Independent JSON syntax checks (`python -m json.tool` on all 3 `data/*.json` files), local HTTP serving checks (`200` on `/`, `/data/*.json`, `/og-image.png`), and strict schema/consistency checks (24 entries, 3 logs, 3 roadmap phases, 0 bare domain roots in `keyFacts`, 0 banned status words, 0 unlogged Dec 9 history items) all passed with **0 errors**.
+- **Validator (`python -I scripts/validate.py . --primer-base HEAD`):** `24 entries, 46 keyFacts, 3 log records — 0 errors, 2 warnings` *(the two expected warnings are `xprize-healthspan` §3c existence-fact note and `primer` §1–§6 owner-approved `baseline-correction`)*.
+- **Items checked:** 24 entries, 46 `keyFacts`, 3 log records, 3 roadmap phases (`python -m json.tool` and local HTTP serving returned `200` on `/`, `/data/*.json`, and `/og-image.png`).
 - **Links checked:** 63 unique URLs across `data/entries.json` and `data/log.json` · **Passed:** 60 (direct HTTP 200 or Crossref API 200 for bioRxiv DOIs) · **Automated-client failures:** 3:
   - `https://aperturagtx.com/` — WAF connection drop to scripted client (confirmed loading in browser).
   - `https://www.afar.org/tame-trial` — WAF connection drop to scripted client (confirmed loading in browser).
   - `https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12625001309486` — HTTP 403 WAF response to scripted client.
 
-## Watchlist (seen, not verified)
+## Watchlist (seen, not verified; none of these appear on the site)
 | Item | Where seen | What's missing |
 |---|---|---|
-| NewLimit pre-2025 seed and Series A round breakdown | Secondary trackers (~$682M total) vs. verified 2025–2026 posts ($610M across Series B/Oct 2025/Series C) | Primary NewLimit announcements for pre-2025 rounds to confirm exact cumulative total |
-| eGenesis EGEN-2784 kidney trial ClinicalTrials.gov registration | eGenesis Sep 8, 2025 IND clearance PR | Public ClinicalTrials.gov NCT record for the kidney trial (only `NCT07429838` RENEW liver trial appeared in API v2 query) |
 | Apertura Gene Therapy 2H 2026 clinical transition | Phase A.1 review note citing Apertura site | Accessible non-root Apertura page or registry filing confirming whether clinical dosing started in 2H 2026 |
 | Loyal LOY-003 FDA milestone | Banner on `loyal.com` | Direct primary details on which FDA CVM section was accepted for LOY-003 |
 
@@ -70,6 +69,5 @@ None added in Phase A.1 (all 24 entries preserved and audited).
 None — all authorized Phase A.1 edits in §B were applied cleanly; no other §1–§6 paragraphs were touched.
 
 ## Open questions for the owner
-1. **`UPDATE_SPEC.md` v1.1 and `scripts/validate.py`:** Neither file was present in the local repo or on `origin/main` yet. Once you add or paste them, I will commit them and run `python -I scripts/validate.py . --primer-base HEAD` immediately to confirm 0 validator errors.
-2. **United Therapeutics EXTEND Nov 20, 2026 press release URL:** `ir.unither.com` returned 404 on the shortened slug and `businesswire.com` returned 403 to scripted fetch, so `united-therapeutics-xeno` currently cites the two official ClinicalTrials.gov registry records (`NCT06878560` & `NCT07224763`) directly. Let me know if you want to add a specific verified IR press-release URL for the Nov 20 first transplant.
-3. **Lila Sciences "Lila Iris" & Flagship Pioneering:** Because `flagshippioneering.com` returned 403 and `lila.ai/tech` + `lila.ai/news` did not name `"Lila Iris"`, both were removed per A4. Let me know if you have a specific accessible page naming them that you want cited.
+1. **United Therapeutics EXTEND Nov 20, 2026 press release URL:** `ir.unither.com` returned 404 on the shortened slug and `businesswire.com` returned 403 to scripted fetch, so `united-therapeutics-xeno` currently cites the two official ClinicalTrials.gov registry records (`NCT06878560` & `NCT07224763`) directly. Let me know if you want to add a specific verified IR press-release URL for the Nov 20 first transplant.
+2. **Lila Sciences "Lila Iris" & Flagship Pioneering:** Because `flagshippioneering.com` returned 403 and `lila.ai/tech` + `lila.ai/news` did not name `"Lila Iris"`, both were removed per A4. Let me know if you have a specific accessible page naming them that you want cited.

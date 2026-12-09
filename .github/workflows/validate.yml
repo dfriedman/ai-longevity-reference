@@ -1,0 +1,54 @@
+name: Validate data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 13 * * 1'   # Mondays 13:17 UTC: catch link rot between weekly runs
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Choose primer comparison ref
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            echo "ref=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Schema, sourcing, logging and primer-lock checks (blocking)
+        run: |
+          if [ -n "${{ steps.base.outputs.ref }}" ]; then
+            python3 -I scripts/validate.py . --primer-base "${{ steps.base.outputs.ref }}"
+          else
+            python3 -I scripts/validate.py .
+          fi
+
+  links:
+    runs-on: ubuntu-latest
+    # Non-blocking: some publisher sites (bioRxiv, Elsevier, nature.com, some company sites)
+    # reject automated clients. Read the report; don't treat every failure as a dead link.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every URL in the data files
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --accept 200..=299,403,429
+            --user-agent "Mozilla/5.0 (link-check; ai-longevity-reference)"
+            data/entries.json data/log.json data/roadmap.json
+          fail: true

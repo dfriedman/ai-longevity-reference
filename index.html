@@ -701,22 +701,14 @@
         <div class="card">
           <h3 class="section-title" style="font-size:15px;">Editorial Standards &amp; Epistemic Rubric</h3>
           <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
-            Two core rules govern every update: <strong>accuracy beats coverage</strong> (unverified items stay on the Watchlist, not the registry) and <strong>movement beats description</strong> (every change records a date, before/after state, and primary source; quiet weeks log a null result).
+            Two core rules govern every update: <strong>accuracy beats coverage</strong> (unverified items stay on the Watchlist, not the registry) and <strong>movement beats description</strong> (every change records a date, before/after state, and specific source; quiet weeks log a null result).
           </p>
-          <div class="stack-sm" style="margin-top:10px;">
-            <div class="detail-box" style="padding:10px 12px;">
-              <span class="chip chip-established" style="margin-bottom:4px;">Established</span>
-              <div style="font-size:12.5px;color:var(--muted);">Replicated, peer-reviewed, regulatory, or trial-registry evidence (or verifiable existence facts), stated no stronger than its primary source. Never used for <em>n</em>&lt;10 human data, single press releases, or benchmark tooling.</div>
-            </div>
-            <div class="detail-box" style="padding:10px 12px;">
-              <span class="chip chip-extrapolation" style="margin-bottom:4px;">Engineering Extrapolation</span>
-              <div style="font-size:12.5px;color:var(--muted);">Built on a working demonstration (preclinical, early clinical, <em>in vitro</em>, or computational benchmark) that plausibly extends within ~3–10 years.</div>
-            </div>
-            <div class="detail-box" style="padding:10px 12px;">
-              <span class="chip chip-unknown" style="margin-bottom:4px;">Open Unknown</span>
-              <div style="font-size:12.5px;color:var(--muted);">A fundamental scientific or engineering question with no demonstrated human path yet. Demotions are logged openly whenever evidence proves weaker than assumed.</div>
-            </div>
-          </div>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
+            Entries are tagged with <span class="chip chip-established">Established</span>, <span class="chip chip-extrapolation">Engineering Extrapolation</span>, or <span class="chip chip-unknown">Open Unknown</span>—applied to the <em>specific claim</em>, not the organization. To prevent drift, the canonical, owner-controlled tag rubric lives in one place: <a href="UPDATE_SPEC.md">UPDATE_SPEC.md §3</a>.
+          </p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6;">
+            Every push is checked automatically in CI by <code class="mono">scripts/validate.py</code> (schema, deep-link sourcing, log-vs-history parity, and primer §1–§6 lock) plus a weekly link check.
+          </p>
         </div>
       </div>
 

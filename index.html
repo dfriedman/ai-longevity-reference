@@ -509,6 +509,7 @@
         <p>First-principles bottlenecks, primary-source verified clinical trials, open benchmarks, and radical replacement paths — tracking what changed and whether it moved a bottleneck.</p>
       </div>
       <div class="header-actions">
+        <button id="openAboutBtn" type="button" class="btn">About</button>
         <button id="themeToggleBtn" type="button" class="btn" title="Toggle light/dark theme">Theme</button>
         <button id="openAddBtn" type="button" class="btn btn-primary">+ Add Entry</button>
         <button id="openSyncBtn" type="button" class="btn">Export / Sync</button>
@@ -522,6 +523,7 @@
       <button id="tab-changelog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">What Changed (<span id="logCount">–</span>)</button>
       <button id="tab-principles" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-principles" data-tab="principles">First-Principles Map</button>
       <button id="tab-roadmap" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roadmap" data-tab="roadmap">Bottlenecks &amp; Roadmap</button>
+      <button id="tab-about" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" data-tab="about">About</button>
     </nav>
 
     <!-- TAB 1: SOURCE REGISTRY -->
@@ -636,9 +638,81 @@
       </div>
     </section>
 
+    <!-- TAB 5: ABOUT -->
+    <section id="panel-about" class="panel hidden stack-lg" role="tabpanel" aria-labelledby="tab-about">
+      <div class="card">
+        <div class="badge-row" style="margin-bottom:8px;">
+          <h2 class="section-title" style="margin:0;">About This Project</h2>
+          <span class="chip chip-accent">Maintained by Dave Friedman</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13.5px;line-height:1.6;">
+          <strong>From Bits to Biology</strong> is a public, personal first-principles tracking dashboard examining what advanced AI actually needs to unlock real progress in human longevity and anti-aging technology. It is <em>not</em> marketing, an investment pitch, medical advice, or a formal publication. Its job is to answer one question each week:
+        </p>
+        <blockquote style="margin:10px 0 12px;padding:10px 14px;border-left:3px solid var(--primary);background:var(--bg);border-radius:0 7px 7px 0;font-weight:600;font-size:14px;">
+          What changed this week, and did it move any rate-limiting bottleneck?
+        </blockquote>
+        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6;">
+          Longevity news is noisy: early <em>in vitro</em> press releases and mouse experiments often get blurred together with human clinical data. This reference separates timeless biological and physical constraints (the <em>First-Principles Map</em>) from fast-moving experimental evidence (the <em>Source Registry</em> and <em>What Changed</em> log), so signal stays distinct from hype.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;">How It Was Built &amp; AI’s Role</h3>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
+            This site is a transparent human-directed, AI-built living reference:
+          </p>
+          <ul class="roadmap-list" style="margin-top:0;">
+            <li><strong>Authoring &amp; Engineering (Antigravity):</strong> Researched, synthesized, and coded by <strong>Antigravity</strong> (Google DeepMind’s agentic AI assistant) from Dave Friedman’s first-principles framing—including the narrative primer, zero-dependency frontend, structured JSON data layer, and verification scripts.</li>
+            <li><strong>Independent AI Audit (Claude):</strong> After the first version launched, an independent review by <strong>Claude</strong> evaluated every claim against primary sources. It found no fabricated papers or trial IDs, but caught 19 subtler accuracy issues (status inflation, misattributed figures, broken/shortened links, and unit mismatches) and authored the verification spec now governing every update.</li>
+            <li><strong>Weekly Refreshes:</strong> A scheduled weekly agent run checks clinical registries, DOIs, federal programs, and company newsrooms against <a href="UPDATE_SPEC.md">UPDATE_SPEC.md</a>, updates <code class="mono">data/*.json</code> and <a href="UPDATE_REPORT.md">UPDATE_REPORT.md</a>, validates schemas and links, and publishes changes to GitHub Pages. Core essay sections (§1–§6 of the primer) are never silently rewritten—potential discrepancies are flagged for human review.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;">Editorial Standards &amp; Epistemic Rubric</h3>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
+            Two core rules govern every update: <strong>accuracy beats coverage</strong> (unverified items stay on the Watchlist, not the registry) and <strong>movement beats description</strong> (every change records a date, before/after state, and primary source; quiet weeks log a null result).
+          </p>
+          <div class="stack-sm" style="margin-top:10px;">
+            <div class="detail-box" style="padding:10px 12px;">
+              <span class="chip chip-established" style="margin-bottom:4px;">Established</span>
+              <div style="font-size:12.5px;color:var(--muted);">Replicated, peer-reviewed, regulatory, or trial-registry evidence (or verifiable existence facts), stated no stronger than its primary source. Never used for <em>n</em>&lt;10 human data, single press releases, or benchmark tooling.</div>
+            </div>
+            <div class="detail-box" style="padding:10px 12px;">
+              <span class="chip chip-extrapolation" style="margin-bottom:4px;">Engineering Extrapolation</span>
+              <div style="font-size:12.5px;color:var(--muted);">Built on a working demonstration (preclinical, early clinical, <em>in vitro</em>, or computational benchmark) that plausibly extends within ~3–10 years.</div>
+            </div>
+            <div class="detail-box" style="padding:10px 12px;">
+              <span class="chip chip-unknown" style="margin-bottom:4px;">Open Unknown</span>
+              <div style="font-size:12.5px;color:var(--muted);">A fundamental scientific or engineering question with no demonstrated human path yet. Demotions are logged openly whenever evidence proves weaker than assumed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size:15px;">Source Hierarchy, Transparency &amp; Local Use</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
+          When sources disagree, higher-tier evidence wins: <strong>(1)</strong> Regulators &amp; trial registries (FDA, ClinicalTrials.gov, ARPA-H) → <strong>(2)</strong> Peer-reviewed papers via DOI → <strong>(3)</strong> Preprints → <strong>(4)</strong> Company press releases → <strong>(5)</strong> Trade press → <strong>(6)</strong> Secondary aggregators. Every number in a card’s status or summary is traced to an opened primary source inside its collapsible <em>Verified facts &amp; history</em> drawer.
+        </p>
+        <div class="links-row" style="margin-top:12px;">
+          <a class="link-pill" href="https://github.com/dfriedman/ai-longevity-reference" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          <a class="link-pill" href="ai_longevity_first_principles_primer.md">Full Narrative Primer (Markdown)</a>
+          <a class="link-pill" href="UPDATE_SPEC.md">Verification Spec (UPDATE_SPEC.md)</a>
+          <a class="link-pill" href="UPDATE_REPORT.md">Latest Audit Report (UPDATE_REPORT.md)</a>
+          <a class="link-pill" href="data/entries.json">Raw entries.json</a>
+          <a class="link-pill" href="data/log.json">Raw log.json</a>
+        </div>
+        <p style="margin:12px 0 0;font-size:12px;color:var(--muted);">
+          <strong>Visitor note:</strong> Using <em>+ Add Entry</em> or <em>Import JSON</em> saves custom entries strictly in your own browser’s local storage so you can experiment or export Markdown rows without modifying the public baseline.
+        </p>
+      </div>
+    </section>
+
     <footer class="site-footer">
-      <span>First-Principles AI &amp; Longevity Living Reference · <a href="ai_longevity_first_principles_primer.md">Read Full Narrative Primer (Markdown)</a></span>
-      <span>Note: Entries added via "+ Add Entry" stay local in your browser without altering the published baseline.</span>
+      <span>First-Principles AI &amp; Longevity Living Reference · <button type="button" id="footerAboutBtn" class="btn-ghost" style="padding:0;color:var(--link);font-size:12px;">About</button> · <a href="ai_longevity_first_principles_primer.md">Narrative Primer</a> · <a href="UPDATE_REPORT.md">Latest Audit Report</a> · <a href="https://github.com/dfriedman/ai-longevity-reference" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+      <span>Entries added via "+ Add Entry" stay local in your browser without altering the published baseline.</span>
     </footer>
   </div>
 
@@ -1346,7 +1420,7 @@
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      ['explorer', 'changelog', 'principles', 'roadmap'].forEach(t => {
+      ['explorer', 'changelog', 'principles', 'roadmap', 'about'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
       });
     }
@@ -1390,6 +1464,11 @@
     }
 
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('openAboutBtn').addEventListener('click', () => switchTab('about'));
+    document.getElementById('footerAboutBtn').addEventListener('click', () => {
+      switchTab('about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     ['searchInput', 'layerFilter', 'epistemicFilter', 'typeFilter'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => safeRender(renderExplorer, 'explorer'));
       document.getElementById(id).addEventListener('change', () => safeRender(renderExplorer, 'explorer'));

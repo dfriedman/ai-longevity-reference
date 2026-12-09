@@ -201,6 +201,17 @@
 
     .panel { margin-top: 18px; }
     .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .card {
       background: var(--card);
@@ -296,6 +307,8 @@
       list-style: none;
     }
     details.facts-drawer summary::-webkit-details-marker { display: none; }
+    details.facts-drawer summary::before { content: "▸ "; font-family: ui-monospace, monospace; }
+    details.facts-drawer[open] summary::before { content: "▾ "; }
     details.facts-drawer[open] summary { margin-bottom: 8px; color: var(--fg); }
     .fact-item {
       padding: 6px 0;
@@ -518,6 +531,22 @@
 
     <div id="loadErrorBanner" class="error-banner hidden" role="alert"></div>
 
+    <noscript>
+      <div class="card" style="margin-top:16px;">
+        <h2 class="section-title">JavaScript is disabled</h2>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+          This interactive explorer loads its tracked data via JavaScript. You can read the full reference and raw datasets directly:
+        </p>
+        <div class="links-row">
+          <a class="link-pill" href="ai_longevity_first_principles_primer.md">Full Narrative Primer (Markdown)</a>
+          <a class="link-pill" href="data/entries.json">Source Registry (data/entries.json)</a>
+          <a class="link-pill" href="data/log.json">Changelog (data/log.json)</a>
+          <a class="link-pill" href="data/roadmap.json">Staged Roadmap (data/roadmap.json)</a>
+          <a class="link-pill" href="UPDATE_REPORT.md">Latest Update Report</a>
+        </div>
+      </div>
+    </noscript>
+
     <nav class="tabs" role="tablist" aria-label="Reference sections">
       <button id="tab-explorer" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-explorer" data-tab="explorer">Source Registry (<span id="tabCount">–</span>)</button>
       <button id="tab-changelog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">What Changed (<span id="logCount">–</span>)</button>
@@ -694,7 +723,7 @@
       <div class="card">
         <h3 class="section-title" style="font-size:15px;">Source Hierarchy, Transparency &amp; Local Use</h3>
         <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6;">
-          When sources disagree, higher-tier evidence wins: <strong>(1)</strong> Regulators &amp; trial registries (FDA, ClinicalTrials.gov, ARPA-H) → <strong>(2)</strong> Peer-reviewed papers via DOI → <strong>(3)</strong> Preprints → <strong>(4)</strong> Company press releases → <strong>(5)</strong> Trade press → <strong>(6)</strong> Secondary aggregators. Every number in a card’s status or summary is traced to an opened primary source inside its collapsible <em>Verified facts &amp; history</em> drawer.
+          When sources disagree, higher-tier evidence wins: <strong>(1)</strong> Regulators &amp; trial registries (FDA, ClinicalTrials.gov, ARPA-H) → <strong>(2)</strong> Peer-reviewed papers via DOI → <strong>(3)</strong> Preprints → <strong>(4)</strong> Company press releases → <strong>(5)</strong> Trade press → <strong>(6)</strong> Secondary aggregators. Every number in a card’s status or summary is traced to an opened source inside its collapsible <em>Verified facts &amp; history</em> drawer.
         </p>
         <div class="links-row" style="margin-top:12px;">
           <a class="link-pill" href="https://github.com/dfriedman/ai-longevity-reference" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
@@ -824,10 +853,8 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button id="copyMdBtn" type="button" class="btn btn-primary">Copy Markdown Rows</button>
           <button id="downloadJsonBtn" type="button" class="btn">Download JSON Backup</button>
-          <label for="importJsonInput" class="btn" style="cursor:pointer;">
-            Import JSON
-            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-          </label>
+          <button id="importJsonBtn" type="button" class="btn">Import JSON</button>
+          <input id="importJsonInput" type="file" accept=".json" class="sr-only" tabindex="-1" aria-hidden="true" />
           <button id="clearLocalBtn" type="button" class="btn btn-danger">Clear local data</button>
         </div>
         <label for="exportPreview" class="field-label">Markdown Export Preview</label>
@@ -853,6 +880,14 @@
 
     const VALID_LAYERS = new Set(Object.keys(LAYER_LABELS));
     const VALID_EPISTEMICS = new Set(['Established', 'Engineering Extrapolation', 'Open Unknown']);
+    const VALID_TYPES = new Set([
+      'Dataset / Benchmark',
+      'Model / Paper',
+      'Clinical / Biotech',
+      'Self-Driving Lab / Delivery',
+      'Federal Program / Prize',
+      'Radical Replacement'
+    ]);
 
     const PIPELINE_STAGES = [
       {
@@ -906,7 +941,7 @@
       { title: '1. Hardware Wear (Molecular Garbage)', tag: 'Established', body: 'Somatic DNA mutations, misfolded protein aggregates (lysosomal/autophagy decline), and spontaneous sugar crosslinks stiffening extracellular collagen and elastin—which cells lack enzymes to clean up.' },
       { title: '2. Software Corruption (Epigenetic Drift)', tag: 'Established', body: 'Chemical bookmarks telling each cell which DNA chapters to read smudge over decades of repair and stress, causing noisy gene expression and loss of youthful identity.' },
       { title: '3. Workforce Collapse (Cellular Attrition)', tag: 'Established', body: 'Zombie senescent cells secreting inflammatory toxins (SASP), shrinking stem-cell repair pools, and mutated mitochondria starving high-energy organs.' },
-      { title: '4. Network Collapse (Systemic Failure)', tag: 'Established', body: 'Organs age at different speeds (nearly 20% of adults show strongly accelerated aging in at least one organ in Nature 2023). Failing immune or vascular systems cascade into brain, heart, and metabolic decline.' }
+      { title: '4. Network Collapse (Systemic Failure)', tag: 'Established', body: 'Organs age at different speeds (nearly 20% of adults show strongly accelerated aging in one organ, and ~2% in multiple organs, in Nature 2023). Failing immune or vascular systems cascade into brain, heart, and metabolic decline.' }
     ];
 
     const TRAPS = [
@@ -931,6 +966,9 @@
     let customEntries = [];
     let customLogs = [];
     let selectedPipeline = 'p1';
+    let hasLoadErrors = false;
+    let activeModal = null;
+    let lastFocusedBeforeModal = null;
 
     function isPlainObject(v) {
       return v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -967,8 +1005,27 @@
       const name = String(raw.name || '').trim();
       const summary = String(raw.summary || '').trim();
       if (!name || !summary) return null;
-      const layer = VALID_LAYERS.has(String(raw.layer)) ? String(raw.layer) : 'L1';
-      const epistemic = VALID_EPISTEMICS.has(String(raw.epistemic)) ? String(raw.epistemic) : 'Open Unknown';
+
+      const isLocal = forceCustom ? true : Boolean(raw.custom);
+      const rawLayer = String(raw.layer || '').trim();
+      const rawType = String(raw.type || '').trim();
+      const rawEpistemic = String(raw.epistemic || '').trim();
+
+      const dataErrors = [];
+      let layer = rawLayer;
+      let type = rawType;
+      let epistemic = rawEpistemic;
+
+      if (isLocal) {
+        layer = VALID_LAYERS.has(rawLayer) ? rawLayer : 'L1';
+        type = VALID_TYPES.has(rawType) ? rawType : 'Model / Paper';
+        epistemic = VALID_EPISTEMICS.has(rawEpistemic) ? rawEpistemic : 'Open Unknown';
+      } else {
+        if (!VALID_LAYERS.has(rawLayer)) dataErrors.push(`layer="${rawLayer}"`);
+        if (!VALID_TYPES.has(rawType)) dataErrors.push(`type="${rawType}"`);
+        if (!VALID_EPISTEMICS.has(rawEpistemic)) dataErrors.push(`epistemic="${rawEpistemic}"`);
+      }
+
       const links = sanitizeLinks(raw.links);
 
       const keyFacts = [];
@@ -1002,12 +1059,18 @@
         }
       }
 
+      const id = String(raw.id || ('entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)));
+      if (!isLocal && dataErrors.length > 0) {
+        console.warn(`Baseline data error on entry "${id}": ${dataErrors.join(', ')}`);
+      }
+
       return {
-        id: String(raw.id || ('entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
-        custom: forceCustom ? true : Boolean(raw.custom),
+        id,
+        custom: isLocal,
+        dataError: dataErrors.length > 0 ? dataErrors.join(', ') : '',
         name,
         layer,
-        type: String(raw.type || 'Model / Paper').trim(),
+        type,
         epistemic,
         status: String(raw.status || 'Tracked').trim(),
         summary,
@@ -1129,14 +1192,18 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function escapeMdCell(str) {
+      return String(str || '').replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim();
+    }
+
     function entryToMarkdownRow(e) {
-      const linksMd = (e.links || []).map(l => `[${l.label}](${l.url})`).join(' · ');
-      return `| **${e.name}** | ${e.type} | ${linksMd} | ${e.status} | ${e.summary} |`;
+      const linksMd = (e.links || []).map(l => `[${escapeMdCell(l.label)}](${l.url})`).join(' · ');
+      return `| **${escapeMdCell(e.name)}** | ${escapeMdCell(e.type)} | ${linksMd} | ${escapeMdCell(e.status)} | ${escapeMdCell(e.summary)} |`;
     }
 
     function updateHeaderDate() {
-      const logs = allLogs();
-      const newest = logs.length > 0 ? logs[0].date : '–';
+      const sortedBaseline = [...baselineLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const newest = sortedBaseline.length > 0 ? sortedBaseline[0].date : '–';
       document.getElementById('lastUpdatedLabel').textContent = `Last Updated: ${newest}`;
     }
 
@@ -1177,7 +1244,11 @@
       const empty = document.getElementById('emptyState');
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        empty.classList.remove('hidden');
+        if (!hasLoadErrors) {
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+        }
         return;
       }
       empty.classList.add('hidden');
@@ -1213,7 +1284,10 @@
             <div class="source-top">
               <div class="badge-row">
                 <span class="chip chip-accent">${escapeHtml(LAYER_LABELS[e.layer] || e.layer)}</span>
-                <span class="chip ${epistemicClass(e.epistemic)}">${escapeHtml(e.epistemic)}</span>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${e.dataError ? `<span class="chip chip-unknown" title="${escapeHtml(e.dataError)}">data error</span>` : ''}
+                  <span class="chip ${epistemicClass(e.epistemic)}">${escapeHtml(e.epistemic)}</span>
+                </div>
               </div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
                 <h3 class="source-title">${escapeHtml(e.name)}</h3>
@@ -1458,9 +1532,28 @@
       document.getElementById('exportPreview').value = header + target.map(entryToMarkdownRow).join('\n');
     }
 
+    function getFocusableElements(container) {
+      return Array.from(container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(el => !el.classList.contains('hidden') && !el.classList.contains('sr-only') && el.offsetParent !== null);
+    }
+
+    function openModal(modalEl, initialFocusId) {
+      lastFocusedBeforeModal = document.activeElement;
+      activeModal = modalEl;
+      modalEl.classList.remove('hidden');
+      const target = initialFocusId ? document.getElementById(initialFocusId) : getFocusableElements(modalEl)[0];
+      if (target) target.focus();
+    }
+
     function closeAllModals() {
       document.getElementById('addModal').classList.add('hidden');
       document.getElementById('syncModal').classList.add('hidden');
+      activeModal = null;
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
     }
 
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1495,25 +1588,45 @@
     const syncModal = document.getElementById('syncModal');
     document.getElementById('openAddBtn').addEventListener('click', () => {
       document.getElementById('formError').textContent = '';
-      addModal.classList.remove('hidden');
+      openModal(addModal, 'fName');
     });
     document.getElementById('addLogEntryBtn').addEventListener('click', () => {
       document.getElementById('formError').textContent = '';
-      addModal.classList.remove('hidden');
+      openModal(addModal, 'fName');
     });
     document.getElementById('closeAddModal').addEventListener('click', closeAllModals);
     document.getElementById('cancelAddBtn').addEventListener('click', closeAllModals);
     document.getElementById('openSyncBtn').addEventListener('click', () => {
       updateExportPreview();
       document.getElementById('syncStatus').textContent = '';
-      syncModal.classList.remove('hidden');
+      openModal(syncModal, 'copyMdBtn');
     });
     document.getElementById('closeSyncModal').addEventListener('click', closeAllModals);
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      document.getElementById('importJsonInput').click();
+    });
     document.getElementById('clearLocalBtn').addEventListener('click', clearLocalData);
     document.getElementById('clearLocalInlineBtn').addEventListener('click', clearLocalData);
 
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') closeAllModals();
+      if (!activeModal) return;
+      if (ev.key === 'Escape') {
+        closeAllModals();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const focusables = getFocusableElements(activeModal);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
     });
     [addModal, syncModal].forEach(m => {
       m.addEventListener('click', (ev) => {
@@ -1610,7 +1723,8 @@
     });
 
     document.getElementById('importJsonInput').addEventListener('change', (ev) => {
-      const file = ev.target.files?.[0];
+      const inputEl = ev.target;
+      const file = inputEl.files?.[0];
       if (!file) return;
       const statusEl = document.getElementById('syncStatus');
       const reader = new FileReader();
@@ -1618,8 +1732,26 @@
         try {
           const parsed = JSON.parse(String(reader.result || ''));
           if (!isPlainObject(parsed)) throw new Error('Expected JSON object');
-          const nextEntries = Array.isArray(parsed.customEntries) ? sanitizeCustomList(parsed.customEntries, sanitizeEntry) : [];
+          const baselineIds = new Set(baselineEntries.map(b => b.id));
+          const nextEntries = Array.isArray(parsed.customEntries)
+            ? sanitizeCustomList(parsed.customEntries, sanitizeEntry).map(e => (
+                baselineIds.has(e.id) ? { ...e, id: `custom-${e.id}` } : e
+              ))
+            : [];
           const nextLogs = Array.isArray(parsed.customLogs) ? sanitizeCustomList(parsed.customLogs, sanitizeLog) : [];
+          if (nextEntries.length === 0 && nextLogs.length === 0) {
+            statusEl.textContent = 'Nothing valid to import.';
+            return;
+          }
+          if (customEntries.length > 0 || customLogs.length > 0) {
+            const ok = window.confirm(
+              `Replace your existing local data (${customEntries.length} entries, ${customLogs.length} log items) with ${nextEntries.length} imported entries and ${nextLogs.length} log items?`
+            );
+            if (!ok) {
+              statusEl.textContent = 'Import cancelled (existing local data kept).';
+              return;
+            }
+          }
           customEntries = nextEntries;
           customLogs = nextLogs;
           saveStorage();
@@ -1628,30 +1760,60 @@
           statusEl.textContent = `Imported ${customEntries.length} valid entries & ${customLogs.length} log items ✓`;
         } catch {
           statusEl.textContent = 'Import failed: invalid JSON format (existing data kept unchanged).';
+        } finally {
+          inputEl.value = '';
         }
       };
       reader.readAsText(file);
     });
 
+    async function fetchJsonArray(path) {
+      const res = await fetch(path, { cache: 'no-cache' });
+      if (!res.ok) {
+        throw new Error(`${path} returned HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (!Array.isArray(data)) {
+        throw new Error(`${path} did not contain a JSON array`);
+      }
+      return data;
+    }
+
     async function bootstrap() {
       loadStorage();
-      try {
-        const [eRes, lRes, rRes] = await Promise.all([
-          fetch('data/entries.json', { cache: 'no-cache' }),
-          fetch('data/log.json', { cache: 'no-cache' }),
-          fetch('data/roadmap.json', { cache: 'no-cache' })
-        ]);
-        if (!eRes.ok || !lRes.ok || !rRes.ok) {
-          throw new Error(`HTTP ${eRes.status}/${lRes.status}/${rRes.status}`);
-        }
-        const [eData, lData, rData] = await Promise.all([eRes.json(), lRes.json(), rRes.json()]);
-        baselineEntries = Array.isArray(eData) ? eData.map(x => sanitizeEntry(x, false)).filter(Boolean) : [];
-        baselineLogs = Array.isArray(lData) ? lData.map(sanitizeLog).filter(Boolean) : [];
-        roadmapPhases = Array.isArray(rData) ? rData.filter(isPlainObject) : [];
-      } catch (err) {
-        const banner = document.getElementById('loadErrorBanner');
-        banner.textContent = `Could not fetch data/*.json (${err.message}). If you opened index.html directly via file://, view it on GitHub Pages or via a local HTTP server (e.g. python -m http.server).`;
+      const files = ['data/entries.json', 'data/log.json', 'data/roadmap.json'];
+      const results = await Promise.allSettled(files.map(fetchJsonArray));
+      const errors = [];
+
+      if (results[0].status === 'fulfilled') {
+        baselineEntries = results[0].value.map(x => sanitizeEntry(x, false)).filter(Boolean);
+      } else {
+        errors.push(results[0].reason?.message || 'data/entries.json failed to load');
+      }
+
+      if (results[1].status === 'fulfilled') {
+        baselineLogs = results[1].value.map(sanitizeLog).filter(Boolean);
+      } else {
+        errors.push(results[1].reason?.message || 'data/log.json failed to load');
+      }
+
+      if (results[2].status === 'fulfilled') {
+        roadmapPhases = results[2].value.filter(isPlainObject);
+      } else {
+        errors.push(results[2].reason?.message || 'data/roadmap.json failed to load');
+      }
+
+      const banner = document.getElementById('loadErrorBanner');
+      if (errors.length > 0) {
+        hasLoadErrors = true;
+        const suffix = window.location.protocol === 'file:'
+          ? ' Local file:// URLs block fetch(); view this page on GitHub Pages or via a local HTTP server (e.g., python -m http.server).'
+          : '';
+        banner.textContent = `Data load warning: ${errors.join('; ')}.${suffix}`;
         banner.classList.remove('hidden');
+      } else {
+        hasLoadErrors = false;
+        banner.classList.add('hidden');
       }
       renderAll();
     }

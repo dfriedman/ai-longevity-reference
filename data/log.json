@@ -2,7 +2,179 @@
   {
     "date": "2026-12-09",
     "runType": "baseline-correction",
-    "title": "Phase A Architecture Upgrade & 19 Independent Audit Corrections",
+    "ownerApproved": true,
+    "title": "Phase A.1 Clean-Up: Primary-Source Re-Citations, Registry Alignment & Viewer Fixes",
+    "layers": ["L1", "L2", "L3", "L4", "L5", "Radical"],
+    "changes": [
+      {
+        "entryId": "futurehouse",
+        "changeType": "correction",
+        "from": "Orchestrated Crow/Falcon/Owl/Phoenix/Finch; KL001 as primary candidate; blog update date cited",
+        "to": "Orchestrates Crow, Falcon, and Finch only; ripasudil (ROCK inhibitor) as primary dry-AMD candidate + KL001 proposed circadian mechanism; cited Nature DOI 10.1038/s41586-026-10652-y (May 19, 2026)",
+        "sourceUrl": "https://doi.org/10.1038/s41586-026-10652-y"
+      },
+      {
+        "entryId": "cellbricks-bioprint",
+        "changeType": "correction",
+        "from": "Preclinical (large-animal PR; FIH planned 2028); cited 'published in mice'",
+        "to": "Preclinical (small-animal data 2025; large-animal pilot company-reported); cited Aug 2025 Rousselot mouse press (7 wk) + Dec 9, 2026 PR (6-wk MRI flow, Jan 2027 data expected, IND mid-2028, funding components)",
+        "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/"
+      },
+      {
+        "entryId": "virtual-cell-challenge",
+        "changeType": "correction",
+        "from": "Cited SPA virtualcellchallenge.org; Cell DOI asOf 2026-08",
+        "to": "Re-cited 2026 winners and 6-line / 3-held-out metrics to Arc Nov 19, 2026 wrap-up; Cell DOI asOf set to 2026-09",
+        "sourceUrl": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up"
+      },
+      {
+        "entryId": "tahoe-100m",
+        "changeType": "figure",
+        "from": "Cell DOI asOf 2026-08",
+        "to": "Cell DOI asOf 2026-09 per Crossref publication date",
+        "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.035"
+      },
+      {
+        "entryId": "arpa-h-prospr",
+        "changeType": "correction",
+        "from": "Funded ($144M · 7 teams) cited to program overview page",
+        "to": "Funded (up to $144M · 7 teams) cited to Feb 24, 2026 ARPA-H award press release (milestone-contingent contracts)",
+        "sourceUrl": "https://arpa-h.gov/news-and-events/research-teams-add-more-healthy-years-americans-lives-they-age"
+      },
+      {
+        "entryId": "lila-sciences",
+        "changeType": "correction",
+        "from": "~$550M raised cited to homepage; named Lila Iris and Flagship without direct accessible page",
+        "to": "$550M raised ($200M seed Mar 2025 + $350M Series A Oct 2025); cited Amazon's primary Dec 1, 2026 Discovery Labs press release; removed unsourced Lila Iris label",
+        "sourceUrl": "https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster"
+      },
+      {
+        "entryId": "newlimit",
+        "changeType": "correction",
+        "from": "~$650M+ raised cited to blog root; included unsourced LNP/mRNA wording",
+        "to": "Preclinical · $435M Series C (Jun 2026); cited NewLimit's June 2, 2026 Series C post and STAT News ($435M Series C, $130M Series B, $45M Oct 2025)",
+        "sourceUrl": "https://www.statnews.com/2026/06/02/longevity-startup-newlimit-announces-435-million-clinical-trial-financing/"
+      },
+      {
+        "entryId": "altos-labs",
+        "changeType": "correction",
+        "from": "Cited homepage root altoslabs.com",
+        "to": "Cited Jan 2022 PR Newswire launch release ($3B) and dated ClinicalTrials.gov sponsor search (0 trials as of 2026-12-09)",
+        "sourceUrl": "https://clinicaltrials.gov/search?spons=Altos+Labs"
+      },
+      {
+        "entryId": "ai-aav-delivery",
+        "changeType": "correction",
+        "from": "Cited domain roots; claimed human TfR1 for Apertura without accessible subpage",
+        "to": "Re-cited Dyno ML capsid design and partnership model to /gene-delivery and /approach (Dyno-9zh, Dyno-yp2); toned Apertura wording to TfR1-targeting",
+        "sourceUrl": "https://www.dynotx.com/gene-delivery"
+      },
+      {
+        "entryId": "isomorphic-labs",
+        "changeType": "correction",
+        "from": "Cited homepage root without AlphaFold 3 keyFact",
+        "to": "Re-cited to Isomorphic Labs' May 2024 AlphaFold 3 announcement article with explicit AlphaFold 3 keyFact",
+        "sourceUrl": "https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules"
+      },
+      {
+        "entryId": "united-therapeutics-xeno",
+        "changeType": "correction",
+        "from": "Phase 1/2/3 clinical trials cited to pipeline overview",
+        "to": "Phase 1/2 clinical trials (EXPAND NCT06878560 & EXTEND NCT07224763) verified directly from ClinicalTrials.gov registry records, including 10 gene edits",
+        "sourceUrl": "https://clinicaltrials.gov/study/NCT06878560"
+      },
+      {
+        "entryId": "egenesis-xeno",
+        "changeType": "epistemic-demotion",
+        "from": "Established — IND cleared (Phase 1/2/3) without >1 yr dialysis-free milestone or registry NCT record",
+        "to": "Engineering Extrapolation — restored Nov 23, 2026 >1 yr dialysis-free milestone (Molly Falco, MGH) alongside Sep 2025 IND PR; demoted pending public ClinicalTrials.gov kidney NCT record",
+        "sourceUrl": "https://egenesisbio.com/news-media/press-releases/egenesis-and-mass-general-brigham-announce-first-patient-to-surpass-one-year-of-dialysis-independence-following-porcine-kidney-transplant"
+      },
+      {
+        "entryId": "loyal-fda",
+        "changeType": "correction",
+        "from": "FDA CVM TAS cited to company blog only",
+        "to": "Added independent dvm360 trade press corroboration for Jan 2026 FDA CVM TAS acceptance and loyal.com/clinical-trials for 1,300-dog STAY study",
+        "sourceUrl": "https://www.dvm360.com/view/lifespan-extension-drug-in-development-for-senior-dogs-reaches-a-new-milestone"
+      },
+      {
+        "entryId": "retro-biosciences",
+        "changeType": "correction",
+        "from": "Phase 1 (RTR242) without ANZCTR identifier or Australia location",
+        "to": "Phase 1 Australia (RTR242) with ANZCTR record ACTRN12625001309486",
+        "sourceUrl": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12625001309486"
+      },
+      {
+        "entryId": "biomarkers-consortium",
+        "changeType": "correction",
+        "from": "Attributed ComputAgeBench to consortium; cited homepage root; claimed multi-omic/uncertainty/causal drift",
+        "to": "Cited ComputAgeBench preprint (doi:10.1101/2024.06.06.597715, DNA methylation only, ComputationalAgingLab) and agingconsortium.org/challenge",
+        "sourceUrl": "https://doi.org/10.1101/2024.06.06.597715"
+      },
+      {
+        "entryId": "cz-benchmarks",
+        "changeType": "correction",
+        "from": "Cited GitHub repo root with generic task summary and secondary sourceType",
+        "to": "Cited tasks API docs (alpha v0.15.1, 8 task families) with sourceType company",
+        "sourceUrl": "https://chanzuckerberg.github.io/cz-benchmarks/autoapi/czbenchmarks/tasks/index.html"
+      },
+      {
+        "entryId": "afar-tame",
+        "changeType": "correction",
+        "from": "Cited media-highlights page only with secondary sourceType",
+        "to": "Added Barzilai et al. Cell Metabolism 2016 TAME design paper (doi:10.1016/j.cmet.2016.05.011) and set AFAR page sourceType to company",
+        "sourceUrl": "https://doi.org/10.1016/j.cmet.2016.05.011"
+      },
+      {
+        "entryId": "xprize-healthspan",
+        "changeType": "epistemic-promotion",
+        "from": "Open Unknown — competition entry without finalist news URL",
+        "to": "Established — existence fact ($101M competition, 20 finalists; unproven human outcome moved to bottleneckNote) plus Aug 11, 2026 finalist news URL for 50–90 discrepancy",
+        "sourceUrl": "https://www.xprize.org/news/20-healthspan-finalist-teams-advance-in-the-race-to-extend-healthy-aging"
+      },
+      {
+        "entryId": "wyss-coray-organ-clocks",
+        "changeType": "correction",
+        "from": "accelerated aging in at least one organ",
+        "to": "strongly accelerated aging in one organ (~2% multi-organ), matching Oh et al. Nature 2023",
+        "sourceUrl": "https://doi.org/10.1038/s41586-023-06802-1"
+      },
+      {
+        "entryId": "evo-2",
+        "changeType": "correction",
+        "from": "Described RNA and protein as separate modeled modalities",
+        "to": "Clarified Evo 2 is a DNA language model with RNA and protein effects as downstream predictions",
+        "sourceUrl": "https://doi.org/10.1038/s41586-026-10176-5"
+      },
+      {
+        "entryId": "gpt-4b-micro",
+        "changeType": "correction",
+        "from": "Summary omitted >100 aa average divergence and used 'reduced DNA-damage markers'",
+        "to": "Added >100 amino acid average divergence and exact gamma-H2AX immunostaining wording from OpenAI post",
+        "sourceUrl": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/"
+      },
+      {
+        "entryId": "life-bio-er100",
+        "changeType": "correction",
+        "from": "Omitted OSK without c-Myc and June 2026 first-patient dosing release",
+        "to": "Added June 9, 2026 first-patient-dosed release and explicitly noted OSK (OCT4, SOX2, KLF4 without c-Myc)",
+        "sourceUrl": "https://www.lifebiosciences.com/life-biosciences-announces-first-patient-dosed-in-phase-1-trial-of-er-100-for-optic-neuropathies/"
+      },
+      {
+        "entryId": "arpa-h-front-brains",
+        "changeType": "correction",
+        "from": "Omitted FRONT performer team Sophrosyne Biosciences and full BRAINS target region list",
+        "to": "Added FRONT awardee record (Sophrosyne Biosciences, May 2026) and all 9 BRAINS target brain structures from arpa-h.gov",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/awards?activity=351"
+      }
+    ],
+    "summary": "Executed Phase A.1 source-hygiene and viewer clean-up: replaced all bare domain-root keyFacts with specific primary pages, corrected FutureHouse Robin agents/candidate/DOI, aligned United Therapeutics EXPAND and EXTEND to ClinicalTrials.gov Phase 1/2 records, restored eGenesis's >1-year dialysis-free milestone while demoting its tag pending a kidney NCT record, promoted XPRIZE Healthspan to Established as an existence fact, settled Cellbricks' 2025 mouse vs. Dec 2026 company pilot reporting, and fixed nine viewer edge cases.",
+    "noChangeLayers": []
+  },
+  {
+    "date": "2026-12-09",
+    "runType": "baseline-correction",
+    "title": "Phase A Architecture Upgrade & Initial Independent Audit Corrections",
     "layers": ["L1", "L2", "L3", "L4", "L5", "Radical"],
     "changes": [
       {
@@ -11,6 +183,13 @@
         "from": "Attributed ~20% accelerated-aging figure solely to Nature Medicine 2025",
         "to": "Cited Nature 2023 (10.1038/s41586-023-06802-1) for ~20% figure and added Nature Medicine 2025 UK Biobank findings (n=44,498, 11 organs, AD HR ~3.1)",
         "sourceUrl": "https://doi.org/10.1038/s41586-023-06802-1"
+      },
+      {
+        "entryId": "arpa-h-prospr",
+        "changeType": "epistemic-promotion",
+        "from": "Engineering Extrapolation — Active ($144M)",
+        "to": "Established — Funded ($144M · 7 teams) for federal program funding existence fact",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/programs/prospr"
       },
       {
         "entryId": "tahoe-100m",
@@ -23,8 +202,8 @@
         "entryId": "virtual-cell-challenge",
         "changeType": "correction",
         "from": "Unverified 2026 co-winners and unconfirmed Cell 2026 DOI title",
-        "to": "Verified Cell 2026 DOI title via Crossref and confirmed BioInsight AI Lab (CellularAI), FlowState, and X-Team (Xaira) on virtualcellchallenge.org",
-        "sourceUrl": "https://virtualcellchallenge.org/"
+        "to": "Verified Cell 2026 DOI title via Crossref and confirmed BioInsight AI Lab (CellularAI), FlowState, and X-Team (Xaira)",
+        "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.004"
       },
       {
         "entryId": "biomarkers-consortium",
@@ -41,11 +220,25 @@
         "sourceUrl": "https://github.com/chanzuckerberg/cz-benchmarks"
       },
       {
+        "entryId": "evo-2",
+        "changeType": "correction",
+        "from": "Unstructured baseline entry",
+        "to": "Verified Nature 2026 DOI title via Crossref and added structured keyFacts",
+        "sourceUrl": "https://doi.org/10.1038/s41586-026-10176-5"
+      },
+      {
         "entryId": "boltz-2",
         "changeType": "epistemic-demotion",
         "from": "Established",
         "to": "Engineering Extrapolation (preprint status labeled explicitly)",
         "sourceUrl": "https://doi.org/10.1101/2025.06.14.659707"
+      },
+      {
+        "entryId": "isomorphic-labs",
+        "changeType": "status",
+        "from": "Commercial",
+        "to": "Commercial platform (preclinical)",
+        "sourceUrl": "https://www.isomorphiclabs.com/news"
       },
       {
         "entryId": "xprize-healthspan",
@@ -65,7 +258,7 @@
         "entryId": "futurehouse",
         "changeType": "correction",
         "from": "Listed Robin as one of several agents; implied automated wet-lab execution",
-        "to": "Clarified Robin is the multi-agent system orchestrating Crow, Falcon, Owl, Phoenix, and Finch, and noted human-run wet-lab validation (Nature, May 2026)",
+        "to": "Clarified Robin is the multi-agent system and noted human-run wet-lab validation",
         "sourceUrl": "https://www.futurehouse.org/research/demonstrating-end-to-end-scientific-discovery-with-robin-a-multi-agent-system"
       },
       {
@@ -77,9 +270,9 @@
       },
       {
         "entryId": "life-bio-er100",
-        "changeType": "correction",
-        "from": "Phase 1/2A (Oct 2026); 'clean safety'; Open Unknown",
-        "to": "Phase 1 · interim n=3 (registry phase, Day 56 well-tolerated in n=3, 2/3 visual field signals); Engineering Extrapolation",
+        "changeType": "epistemic-promotion",
+        "from": "Open Unknown — Phase 1/2A (Oct 2026); 'clean safety'",
+        "to": "Engineering Extrapolation — Phase 1 · interim n=3 (registry phase, Day 56 well-tolerated in n=3, 2/3 visual field signals)",
         "sourceUrl": "https://clinicaltrials.gov/study/NCT07290244"
       },
       {
@@ -87,7 +280,7 @@
         "changeType": "correction",
         "from": ">$750M total",
         "to": "~$650M+ raised; $435M Series C (Jun 2026)",
-        "sourceUrl": "https://blog.newlimit.com/"
+        "sourceUrl": "https://blog.newlimit.com/p/newlimit-raises-435m-led-by-founders"
       },
       {
         "entryId": "retro-biosciences",
@@ -97,17 +290,52 @@
         "sourceUrl": "https://www.retro.bio/blog/fundraise-2026"
       },
       {
+        "entryId": "altos-labs",
+        "changeType": "status",
+        "from": "Preclinical ($3B)",
+        "to": "Preclinical ($3B launch funding)",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/altos-labs-launches-with-the-goal-to-transform-medicine-through-cellular-rejuvenation-programming-301463541.html"
+      },
+      {
         "entryId": "ai-aav-delivery",
         "changeType": "correction",
         "from": "Claimed ML-designed hTfR1 capsids evading neutralizing antibodies for both companies",
-        "to": "Removed unsupported antibody-evasion claim; credited ML design to Dyno and hTfR1 TfR1 CapX BBB transport to Apertura",
-        "sourceUrl": "https://www.dynotx.com/"
+        "to": "Removed unsupported antibody-evasion claim; credited ML design to Dyno and TfR1 CapX BBB transport to Apertura",
+        "sourceUrl": "https://www.dynotx.com/approach"
+      },
+      {
+        "entryId": "loyal-fda",
+        "changeType": "correction",
+        "from": "FDA RXE + TAS Accepted without direct TAS post link",
+        "to": "Added direct Jan 13, 2026 Loyal TAS announcement link and structured keyFacts",
+        "sourceUrl": "https://loyal.com/posts/loy-002-tas"
+      },
+      {
+        "entryId": "afar-tame",
+        "changeType": "status",
+        "from": "Regulatory Blueprint",
+        "to": "Proposed trial blueprint",
+        "sourceUrl": "https://www.afar.org/tame-trial"
+      },
+      {
+        "entryId": "united-therapeutics-xeno",
+        "changeType": "link-fix",
+        "from": "FDA Clinical Trials with redirecting root URL",
+        "to": "Clarified EXPAND and EXTEND clinical trials and removed redirecting root URL",
+        "sourceUrl": "https://pipeline.unither.com/"
+      },
+      {
+        "entryId": "egenesis-xeno",
+        "changeType": "status",
+        "from": ">1 Yr Human Survival",
+        "to": "IND cleared (Phase 1/2/3) · expanded access (added Sep 8, 2025 IND press release)",
+        "sourceUrl": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-ind-clearance-for-egen-2784-in-kidney-transplant-and-landmark-patient-updates-in-ongoing-expanded-access-study"
       },
       {
         "entryId": "cellbricks-bioprint",
         "changeType": "correction",
         "from": "Large-Animal Validated; primer tagged Established; unsourced autologous/full-core wording",
-        "to": "Preclinical (large-animal PR; FIH planned 2028); harmonized Engineering Extrapolation; cited Dec 9, 2026 primary release (~€25M total, CBX-101)",
+        "to": "Preclinical (large-animal PR; FIH planned 2028); harmonized Engineering Extrapolation; cited Dec 9, 2026 primary release",
         "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/"
       },
       {
@@ -115,10 +343,10 @@
         "changeType": "correction",
         "from": "Active Federal Initiative (BRAINS)",
         "to": "FRONT active · BRAINS exploratory (no awards yet) per arpa-h.gov solicitation status",
-        "sourceUrl": "https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains"
+        "sourceUrl": "https://arpa-h.gov/explore-funding/programs/brains"
       }
     ],
-    "summary": "Moved tracked data out of index.html into data/entries.json, data/log.json, and data/roadmap.json, removed the test-run log artifact, added primary-source keyFacts and append-only history to all 24 entries, and applied all 19 independent audit corrections across the JSON data, roadmap, and narrative primer.",
+    "summary": "Moved tracked data out of index.html into data/entries.json, data/log.json, and data/roadmap.json, added structured keyFacts and append-only history to all 24 entries, and applied initial independent audit corrections across the JSON data, roadmap, and narrative primer.",
     "noChangeLayers": []
   },
   {

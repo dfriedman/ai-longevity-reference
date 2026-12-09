@@ -9,8 +9,8 @@ A personal first-principles tracking dashboard and living reference on where AI 
 - **Editorial Spec & Verification Checklist:** [UPDATE_SPEC.md](./UPDATE_SPEC.md)
 
 ## Architecture
-- `data/entries.json` — Single source of truth for tracked entries, including primary-source `keyFacts` and append-only `history`.
+- `data/entries.json` — Single source of truth for tracked entries, including sourced `keyFacts` and append-only `history`.
 - `data/log.json` — Dated changelog powering the "What Changed" view and the header `Last Updated` timestamp.
 - `data/roadmap.json` — Staged 2027–2035+ horizon roadmap.
 - `index.html` — Zero-dependency standalone viewer that fetches `data/*.json` directly on GitHub Pages with input sanitization, full search (including trial IDs and DOIs), accessibility support, and local browser-saved custom entries.
-- `ai_longevity_first_principles_primer.md` — Narrative essay (§1–§6 kept stable; §7–§8 synced weekly with `data/*.json`).
+- `ai_longevity_first_principles_primer.md` — Narrative essay (§1–§6 edited only with owner approval; §7–§8 synced weekly with `data/*.json`).

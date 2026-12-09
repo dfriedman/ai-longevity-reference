@@ -1,0 +1,133 @@
+[
+  {
+    "date": "2026-12-09",
+    "runType": "baseline-correction",
+    "title": "Phase A Architecture Upgrade & 19 Independent Audit Corrections",
+    "layers": ["L1", "L2", "L3", "L4", "L5", "Radical"],
+    "changes": [
+      {
+        "entryId": "wyss-coray-organ-clocks",
+        "changeType": "correction",
+        "from": "Attributed ~20% accelerated-aging figure solely to Nature Medicine 2025",
+        "to": "Cited Nature 2023 (10.1038/s41586-023-06802-1) for ~20% figure and added Nature Medicine 2025 UK Biobank findings (n=44,498, 11 organs, AD HR ~3.1)",
+        "sourceUrl": "https://doi.org/10.1038/s41586-023-06802-1"
+      },
+      {
+        "entryId": "tahoe-100m",
+        "changeType": "correction",
+        "from": ">1,200 drugs",
+        "to": "379 drugs (~1,100 drug–dose conditions); verified Cell 2026 DOI title via Crossref",
+        "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.035"
+      },
+      {
+        "entryId": "virtual-cell-challenge",
+        "changeType": "correction",
+        "from": "Unverified 2026 co-winners and unconfirmed Cell 2026 DOI title",
+        "to": "Verified Cell 2026 DOI title via Crossref and confirmed BioInsight AI Lab (CellularAI), FlowState, and X-Team (Xaira) on virtualcellchallenge.org",
+        "sourceUrl": "https://virtualcellchallenge.org/"
+      },
+      {
+        "entryId": "biomarkers-consortium",
+        "changeType": "epistemic-demotion",
+        "from": "Established",
+        "to": "Engineering Extrapolation (benchmark tooling rubric §3)",
+        "sourceUrl": "https://github.com/ComputationalAgingLab/ComputAge"
+      },
+      {
+        "entryId": "cz-benchmarks",
+        "changeType": "epistemic-demotion",
+        "from": "Established",
+        "to": "Engineering Extrapolation (benchmark tooling rubric §3)",
+        "sourceUrl": "https://github.com/chanzuckerberg/cz-benchmarks"
+      },
+      {
+        "entryId": "boltz-2",
+        "changeType": "epistemic-demotion",
+        "from": "Established",
+        "to": "Engineering Extrapolation (preprint status labeled explicitly)",
+        "sourceUrl": "https://doi.org/10.1101/2025.06.14.659707"
+      },
+      {
+        "entryId": "xprize-healthspan",
+        "changeType": "correction",
+        "from": "Adults aged 50–90",
+        "to": "Adults aged 50–80 per official XPRIZE competition page (50–90 discrepancy noted in keyFacts)",
+        "sourceUrl": "https://www.xprize.org/competitions/healthspan"
+      },
+      {
+        "entryId": "lila-sciences",
+        "changeType": "correction",
+        "from": "Scaling (>$500M + $100M AWS) cited as biology/longevity evidence",
+        "to": "~$550M raised; clarified Dec 2026 Amazon Discovery Labs ($100M) is an Amazon materials-discovery partnership",
+        "sourceUrl": "https://www.lila.ai/news/media-coverage-roundup-for-amazon-discovery-labs"
+      },
+      {
+        "entryId": "futurehouse",
+        "changeType": "correction",
+        "from": "Listed Robin as one of several agents; implied automated wet-lab execution",
+        "to": "Clarified Robin is the multi-agent system orchestrating Crow, Falcon, Owl, Phoenix, and Finch, and noted human-run wet-lab validation (Nature, May 2026)",
+        "sourceUrl": "https://www.futurehouse.org/research/demonstrating-end-to-end-scientific-discovery-with-robin-a-multi-agent-system"
+      },
+      {
+        "entryId": "gpt-4b-micro",
+        "changeType": "link-fix",
+        "from": "404 OpenAI URL; '50x more potent'; 'In Vitro Validated'",
+        "to": "Live canonical OpenAI URL; '>50x increase in expressing stem cell reprogramming markers'; status 'In vitro (Aug 2025)'",
+        "sourceUrl": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/"
+      },
+      {
+        "entryId": "life-bio-er100",
+        "changeType": "correction",
+        "from": "Phase 1/2A (Oct 2026); 'clean safety'; Open Unknown",
+        "to": "Phase 1 · interim n=3 (registry phase, Day 56 well-tolerated in n=3, 2/3 visual field signals); Engineering Extrapolation",
+        "sourceUrl": "https://clinicaltrials.gov/study/NCT07290244"
+      },
+      {
+        "entryId": "newlimit",
+        "changeType": "correction",
+        "from": ">$750M total",
+        "to": "~$650M+ raised; $435M Series C (Jun 2026)",
+        "sourceUrl": "https://blog.newlimit.com/"
+      },
+      {
+        "entryId": "retro-biosciences",
+        "changeType": "correction",
+        "from": "$1.8B-valued without primary link",
+        "to": "Verified $1.8B pre-money valuation (May 22, 2026 initial close) and RTR242 Phase 1 directly on retro.bio",
+        "sourceUrl": "https://www.retro.bio/blog/fundraise-2026"
+      },
+      {
+        "entryId": "ai-aav-delivery",
+        "changeType": "correction",
+        "from": "Claimed ML-designed hTfR1 capsids evading neutralizing antibodies for both companies",
+        "to": "Removed unsupported antibody-evasion claim; credited ML design to Dyno and hTfR1 TfR1 CapX BBB transport to Apertura",
+        "sourceUrl": "https://www.dynotx.com/"
+      },
+      {
+        "entryId": "cellbricks-bioprint",
+        "changeType": "correction",
+        "from": "Large-Animal Validated; primer tagged Established; unsourced autologous/full-core wording",
+        "to": "Preclinical (large-animal PR; FIH planned 2028); harmonized Engineering Extrapolation; cited Dec 9, 2026 primary release (~€25M total, CBX-101)",
+        "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/"
+      },
+      {
+        "entryId": "arpa-h-front-brains",
+        "changeType": "correction",
+        "from": "Active Federal Initiative (BRAINS)",
+        "to": "FRONT active · BRAINS exploratory (no awards yet) per arpa-h.gov solicitation status",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains"
+      }
+    ],
+    "summary": "Moved tracked data out of index.html into data/entries.json, data/log.json, and data/roadmap.json, removed the test-run log artifact, added primary-source keyFacts and append-only history to all 24 entries, and applied all 19 independent audit corrections across the JSON data, roadmap, and narrative primer.",
+    "noChangeLayers": []
+  },
+  {
+    "date": "2026-12-08",
+    "runType": "initial-baseline",
+    "title": "Initial First-Principles Baseline Compiled",
+    "layers": ["L1", "L2", "L3", "L4", "L5", "Radical"],
+    "changes": [],
+    "summary": "Established initial 24 anchor entries across causal aging biomarkers, perturbational datasets, virtual cell models, reprogramming and delivery pipelines, clinical/regulatory frameworks, and radical tissue/organ replacement paths.",
+    "noChangeLayers": []
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "phase": "Near-Term · 2027–2030",
+    "subtitle": "Fast Feedback & Localized Organs",
+    "epistemic": "Engineering Extrapolation",
+    "items": [
+      "Phase 1/2 readouts from localized partial reprogramming trials (optic neuropathy ER-100, liver mRNA, localized tissues).",
+      "First veterinary longevity conditional approval decisions (Loyal LOY-002) and first regulatory approval decisions for gene-edited xenokidneys.",
+      "Early perturbational single-cell atlases of primary aged human tissues and organoids to complement cancer-line datasets like Tahoe-100M.",
+      "Operational clinical trial readouts from ARPA-H PROSPR and XPRIZE Healthspan finalists testing short-term multi-system resilience endpoints."
+    ]
+  },
+  {
+    "phase": "Medium-Term · 2030–2035",
+    "subtitle": "Systemic Delivery & Multi-Target Maintenance",
+    "epistemic": "Open Unknown",
+    "items": [
+      "Re-dosable extrahepatic non-viral delivery (LNPs or synthetic carriers) reliably reaching muscle, immune cells, vasculature, and brain.",
+      "Regulatory qualification of validated multi-morbidity or Intrinsic Capacity surrogate endpoints for preventive gerotherapeutic trials.",
+      "AI-guided multi-target regimens tailored to organ-specific proteomic aging profiles.",
+      "First meaningful human healthspan extensions demonstrated in controlled clinical trials (magnitude remains an Open Unknown with no human base rate yet)."
+    ]
+  },
+  {
+    "phase": "Long-Term · 2035+",
+    "subtitle": "Comprehensive Reset & Structural Replacement",
+    "epistemic": "Open Unknown",
+    "items": [
+      "Hybrid biophysical and foundation-model physiological simulators capable of predicting multi-year organ safety and cancer risk.",
+      "Safe enzymatic or nanoscale extracellular matrix (ECM) remodeling to reverse arterial, lung, and tissue stiffening.",
+      "Vascularized biofabricated solid organs eliminating donor shortages and chronic immunosuppression.",
+      "Clinically proven progressive neural tissue repair (descendants of ARPA-H FRONT and BRAINS) preserving functional continuity."
+    ]
+  }
+]

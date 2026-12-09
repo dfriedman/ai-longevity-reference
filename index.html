@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>From Bits to Biology: AI &amp; Longevity — First-Principles Living Reference</title>
-  <meta name="description" content="A first-principles living reference and filterable explorer tracking what AI needs to unlock real human longevity: benchmarks, clinical trials, self-driving labs, and radical replacement paths." />
+  <meta name="description" content="Personal first-principles tracking dashboard on where AI meets human longevity: verified clinical trials, causal biomarkers, open benchmarks, and radical replacement paths." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="From Bits to Biology: AI & Longevity Living Reference" />
+  <meta property="og:description" content="First-principles bottlenecks, primary-source verified clinical trials, virtual cell benchmarks, and radical replacement paths — updated weekly." />
+  <meta property="og:url" content="https://dfriedman.github.io/ai-longevity-reference/" />
+  <meta property="og:image" content="https://dfriedman.github.io/ai-longevity-reference/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="From Bits to Biology: AI & Longevity Living Reference" />
+  <meta name="twitter:description" content="First-principles bottlenecks, verified clinical trials, open benchmarks, and radical replacement paths — updated weekly." />
+  <meta name="twitter:image" content="https://dfriedman.github.io/ai-longevity-reference/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M20 14c0 12 24 12 24 24s-24 12-24 12M44 14c0 12-24 12-24 24s24 12 24 12' fill='none' stroke='%2360a5fa' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%234ade80'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -93,7 +105,7 @@
     }
     .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
     .header h1 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-    .header p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 660px; }
+    .header p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 680px; }
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 
     .btn {
@@ -116,11 +128,17 @@
       color: var(--primary-fg);
       border-color: var(--primary);
     }
+    .btn-danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, var(--border));
+      background: color-mix(in srgb, var(--error) 8%, transparent);
+    }
     .btn-ghost {
       background: transparent;
       border-color: transparent;
       color: var(--muted);
       padding: 4px 8px;
+      cursor: pointer;
     }
     .btn-ghost:hover { color: var(--fg); border-color: transparent; }
 
@@ -154,6 +172,11 @@
       border-color: color-mix(in srgb, var(--error) 38%, var(--border));
       background: color-mix(in srgb, var(--error) 12%, transparent);
     }
+    .chip-muted {
+      color: var(--muted);
+      border-color: var(--border);
+      background: var(--bg);
+    }
 
     .tabs {
       display: flex;
@@ -185,6 +208,10 @@
       border-radius: 10px;
       padding: 16px;
       box-shadow: var(--shadow);
+    }
+    .card-highlight {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .filter-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
@@ -254,6 +281,30 @@
       color: var(--muted);
     }
     .bottleneck-note strong { color: var(--fg); font-weight: 500; }
+
+    details.facts-drawer {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    details.facts-drawer summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+      list-style: none;
+    }
+    details.facts-drawer summary::-webkit-details-marker { display: none; }
+    details.facts-drawer[open] summary { margin-bottom: 8px; color: var(--fg); }
+    .fact-item {
+      padding: 6px 0;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .fact-item strong { color: var(--fg); font-weight: 500; }
+
     .source-footer {
       display: flex;
       flex-wrap: wrap;
@@ -342,6 +393,43 @@
     .roadmap-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
     .roadmap-list li { margin-bottom: 6px; }
 
+    .change-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .change-item {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .change-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .change-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--link);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .change-link-btn:hover { text-decoration: underline; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -387,6 +475,15 @@
       border-radius: 7px;
       padding: 8px 10px;
     }
+    .error-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--error) 45%, var(--border));
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      color: var(--fg);
+      font-size: 13px;
+    }
     footer.site-footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -406,10 +503,10 @@
       <div>
         <div class="header-meta">
           <span class="chip chip-accent">Living Reference</span>
-          <span style="font-size:12px;color:var(--muted)" id="lastUpdatedLabel">Last Updated: Dec 8, 2026</span>
+          <span style="font-size:12px;color:var(--muted)" id="lastUpdatedLabel">Last Updated: –</span>
         </div>
         <h1>From Bits to Biology: AI &amp; Longevity Explorer</h1>
-        <p>First-principles bottlenecks, verified 2026 benchmarks, clinical trials, and radical replacement paths — filterable, self-contained, and refreshed weekly.</p>
+        <p>First-principles bottlenecks, primary-source verified clinical trials, open benchmarks, and radical replacement paths — tracking what changed and whether it moved a bottleneck.</p>
       </div>
       <div class="header-actions">
         <button id="themeToggleBtn" type="button" class="btn" title="Toggle light/dark theme">Theme</button>
@@ -418,18 +515,21 @@
       </div>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="explorer">Source Registry (<span id="tabCount">0</span>)</button>
-      <button class="tab-btn" data-tab="principles">First-Principles Map</button>
-      <button class="tab-btn" data-tab="roadmap">Bottlenecks &amp; Roadmap</button>
-      <button class="tab-btn" data-tab="changelog">Research Log (<span id="logCount">0</span>)</button>
+    <div id="loadErrorBanner" class="error-banner hidden" role="alert"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Reference sections">
+      <button id="tab-explorer" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-explorer" data-tab="explorer">Source Registry (<span id="tabCount">–</span>)</button>
+      <button id="tab-changelog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-changelog" data-tab="changelog">What Changed (<span id="logCount">–</span>)</button>
+      <button id="tab-principles" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-principles" data-tab="principles">First-Principles Map</button>
+      <button id="tab-roadmap" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roadmap" data-tab="roadmap">Bottlenecks &amp; Roadmap</button>
     </nav>
 
     <!-- TAB 1: SOURCE REGISTRY -->
-    <section id="panel-explorer" class="panel">
+    <section id="panel-explorer" class="panel" role="tabpanel" aria-labelledby="tab-explorer">
       <div class="card filter-box">
         <div class="search-row">
-          <input id="searchInput" class="input" type="search" placeholder="Search papers, trials, datasets, companies, mechanisms..." />
+          <label for="searchInput" class="hidden">Search sources</label>
+          <input id="searchInput" class="input" type="search" placeholder="Search papers, trial IDs (e.g. NCT07290244), DOIs, datasets, companies..." />
           <button id="toggleFiltersBtn" type="button" class="btn mobile-only">Filters</button>
         </div>
 
@@ -471,22 +571,39 @@
 
         <div class="meta-bar">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            <span id="resultSummary">Showing 0 entries</span>
+            <span id="resultSummary">Loading tracked sources…</span>
             <span id="customBadge" class="chip chip-accent hidden"></span>
           </div>
-          <button id="resetFiltersBtn" type="button" class="btn-ghost" style="color:var(--link)">Reset filters</button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="clearLocalInlineBtn" type="button" class="btn-ghost hidden" style="color:var(--error);font-size:12px;">Clear local data</button>
+            <button id="resetFiltersBtn" type="button" class="btn-ghost" style="color:var(--link)">Reset filters</button>
+          </div>
         </div>
       </div>
 
       <div id="cardsGrid" class="cards-grid"></div>
       <div id="emptyState" class="card hidden" style="text-align:center;padding:32px;">
         <p style="margin:0 0 4px;font-weight:600;">No matching sources found</p>
-        <p style="margin:0;font-size:12.5px;color:var(--muted);">Try clearing a filter or add a new local entry to track it here.</p>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);">Try clearing a filter or search term.</p>
       </div>
     </section>
 
-    <!-- TAB 2: FIRST-PRINCIPLES MAP -->
-    <section id="panel-principles" class="panel hidden stack-lg">
+    <!-- TAB 2: WHAT CHANGED / RESEARCH LOG -->
+    <section id="panel-changelog" class="panel hidden" role="tabpanel" aria-labelledby="tab-changelog">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">What Changed (Research Log)</h2>
+            <p class="section-sub" style="margin:0;">Newest-first log of verified updates, status shifts, epistemic changes, and baseline corrections. Click any entry name to jump straight to its card.</p>
+          </div>
+          <button id="addLogEntryBtn" type="button" class="btn">+ Add Local Entry</button>
+        </div>
+        <div id="changelogList" class="stack-sm"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FIRST-PRINCIPLES MAP -->
+    <section id="panel-principles" class="panel hidden stack-lg" role="tabpanel" aria-labelledby="tab-principles">
       <div class="card">
         <h2 class="section-title">Bits vs. Atoms: Where AI Has Leverage</h2>
         <p class="section-sub">Select any stage of the longevity R&amp;D pipeline to inspect where compute scales vs. where physical biology stalls.</p>
@@ -505,8 +622,8 @@
       </div>
     </section>
 
-    <!-- TAB 3: BOTTLENECKS & ROADMAP -->
-    <section id="panel-roadmap" class="panel hidden stack-lg">
+    <!-- TAB 4: BOTTLENECKS & ROADMAP -->
+    <section id="panel-roadmap" class="panel hidden stack-lg" role="tabpanel" aria-labelledby="tab-roadmap">
       <div>
         <h2 class="section-title">Five True Rate-Limiting Bottlenecks</h2>
         <p class="section-sub">Even with an arbitrarily smart AI tomorrow, human longevity stalls until these five physical and institutional constraints unlock. Click any bottleneck to filter its tracked sources.</p>
@@ -519,44 +636,30 @@
       </div>
     </section>
 
-    <!-- TAB 4: RESEARCH LOG -->
-    <section id="panel-changelog" class="panel hidden">
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
-          <div>
-            <h2 class="section-title" style="margin-bottom:2px;">Research Changelog</h2>
-            <p class="section-sub" style="margin:0;">Track how new clinical readouts, benchmarks, and papers move (or fail to move) the core thesis.</p>
-          </div>
-          <button id="addLogEntryBtn" type="button" class="btn">+ Log Milestone</button>
-        </div>
-        <div id="changelogList" class="stack-sm"></div>
-      </div>
-    </section>
-
     <footer class="site-footer">
-      <span>First-Principles AI &amp; Longevity Living Reference · Zero external runtime dependencies</span>
-      <span>Note: Entries added via "+ Add Entry" are saved locally in your browser without altering the canonical published baseline.</span>
+      <span>First-Principles AI &amp; Longevity Living Reference · <a href="ai_longevity_first_principles_primer.md">Read Full Narrative Primer (Markdown)</a></span>
+      <span>Note: Entries added via "+ Add Entry" stay local in your browser without altering the published baseline.</span>
     </footer>
   </div>
 
   <!-- MODAL: ADD ENTRY -->
-  <div id="addModal" class="modal-backdrop hidden">
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Add Entry (Saved Locally in Your Browser)</h3>
-        <button id="closeAddModal" type="button" class="btn-ghost">Close ✕</button>
+        <h3 id="addModalTitle">Add Entry (Saved Locally in Your Browser)</h3>
+        <button id="closeAddModal" type="button" class="btn-ghost" aria-label="Close modal">Close ✕</button>
       </div>
       <form id="entryForm" class="form-stack">
         <div class="notice-bar">
           Custom entries persist in your browser's local storage and won't modify the public site for other visitors. Use <strong>Export / Sync</strong> to copy Markdown rows or download a JSON backup.
         </div>
         <div>
-          <label class="field-label">Name / Paper / Trial *</label>
+          <label for="fName" class="field-label">Name / Paper / Trial *</label>
           <input id="fName" class="input" required type="text" placeholder="e.g., Life Biosciences ER-100 Dose Level 2 Readout" />
         </div>
         <div class="two-col">
           <div>
-            <label class="field-label">Bottleneck Layer *</label>
+            <label for="fLayer" class="field-label">Bottleneck Layer *</label>
             <select id="fLayer" class="select">
               <option value="L1">L1: Biomarkers &amp; Endpoints</option>
               <option value="L2">L2: Data &amp; Self-Driving Labs</option>
@@ -567,7 +670,7 @@
             </select>
           </div>
           <div>
-            <label class="field-label">Epistemic Status *</label>
+            <label for="fEpistemic" class="field-label">Epistemic Status *</label>
             <select id="fEpistemic" class="select">
               <option value="Established">Established</option>
               <option value="Engineering Extrapolation">Engineering Extrapolation</option>
@@ -577,7 +680,7 @@
         </div>
         <div class="two-col">
           <div>
-            <label class="field-label">Type *</label>
+            <label for="fType" class="field-label">Type *</label>
             <select id="fType" class="select">
               <option value="Model / Paper">Model / Paper</option>
               <option value="Dataset / Benchmark">Dataset / Benchmark</option>
@@ -588,42 +691,43 @@
             </select>
           </div>
           <div>
-            <label class="field-label">Status Badge *</label>
-            <input id="fStatus" class="input" required type="text" placeholder="e.g., Phase 1/2A · Published 2027" />
+            <label for="fStatus" class="field-label">Status Badge *</label>
+            <input id="fStatus" class="input" required type="text" placeholder="e.g., Phase 1 · interim n=12" />
           </div>
         </div>
         <div class="two-col">
           <div>
-            <label class="field-label">Primary Link Label *</label>
+            <label for="fLink1Label" class="field-label">Primary Link Label *</label>
             <input id="fLink1Label" class="input" required type="text" placeholder="e.g., Nature Paper / NCT Link" />
           </div>
           <div>
-            <label class="field-label">Primary URL *</label>
+            <label for="fLink1Url" class="field-label">Primary URL (http/https) *</label>
             <input id="fLink1Url" class="input" required type="url" placeholder="https://..." />
           </div>
         </div>
         <div class="two-col">
           <div>
-            <label class="field-label">Second Link Label (optional)</label>
+            <label for="fLink2Label" class="field-label">Second Link Label (optional)</label>
             <input id="fLink2Label" class="input" type="text" placeholder="e.g., GitHub / Preprint" />
           </div>
           <div>
-            <label class="field-label">Second URL (optional)</label>
+            <label for="fLink2Url" class="field-label">Second URL (optional)</label>
             <input id="fLink2Url" class="input" type="url" placeholder="https://..." />
           </div>
         </div>
         <div>
-          <label class="field-label">Key Takeaway *</label>
-          <textarea id="fSummary" class="textarea" required rows="2" placeholder="1-2 crisp sentences on what it actually showed..."></textarea>
+          <label for="fSummary" class="field-label">Key Takeaway *</label>
+          <textarea id="fSummary" class="textarea" required rows="2" placeholder="1-2 factual sentences grounded in the primary source..."></textarea>
         </div>
         <div>
-          <label class="field-label">Bottleneck Impact / Caveat</label>
+          <label for="fBottleneckNote" class="field-label">Bottleneck Impact / Caveat</label>
           <input id="fBottleneckNote" class="input" type="text" placeholder="e.g., Moves delivery forward, but still preclinical in mice" />
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);">
           <input id="fAddToLog" type="checkbox" checked />
-          Also record this addition in my local Research Changelog
-        </label>
+          <label for="fAddToLog">Also record this addition in my local Research Log</label>
+        </div>
+        <div id="formError" style="font-size:12px;color:var(--error);min-height:16px;"></div>
         <div class="modal-foot">
           <button type="button" id="cancelAddBtn" class="btn">Cancel</button>
           <button type="submit" class="btn btn-primary">Save Entry</button>
@@ -633,24 +737,26 @@
   </div>
 
   <!-- MODAL: SYNC / EXPORT -->
-  <div id="syncModal" class="modal-backdrop hidden">
+  <div id="syncModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Export &amp; Sync Living Reference</h3>
-        <button id="closeSyncModal" type="button" class="btn-ghost">Close ✕</button>
+        <h3 id="syncModalTitle">Export, Sync &amp; Local Data</h3>
+        <button id="closeSyncModal" type="button" class="btn-ghost" aria-label="Close modal">Close ✕</button>
       </div>
       <div class="form-stack">
         <p style="margin:0;font-size:12.5px;color:var(--muted);">
-          Copy Markdown rows to sync back into your primer, or export/import a JSON backup of your custom local additions.
+          Copy Markdown rows to sync back into your primer, back up or import sanitized JSON, or clear custom entries stored in this browser.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button id="copyMdBtn" type="button" class="btn btn-primary">Copy Markdown Rows</button>
           <button id="downloadJsonBtn" type="button" class="btn">Download JSON Backup</button>
-          <label class="btn" style="cursor:pointer;">
+          <label for="importJsonInput" class="btn" style="cursor:pointer;">
             Import JSON
             <input id="importJsonInput" type="file" accept=".json" class="hidden" />
           </label>
+          <button id="clearLocalBtn" type="button" class="btn btn-danger">Clear local data</button>
         </div>
+        <label for="exportPreview" class="field-label">Markdown Export Preview</label>
         <textarea id="exportPreview" readonly rows="8" class="textarea mono" style="font-size:12px;"></textarea>
         <div id="syncStatus" style="font-size:12px;color:var(--success);min-height:16px;"></div>
       </div>
@@ -671,352 +777,8 @@
       Radical: 'Radical / Replacement Paths'
     };
 
-    const BASELINE_ENTRIES = [
-      {
-        id: 'wyss-coray-organ-clocks',
-        name: 'Wyss-Coray Organ Aging Clocks (UK Biobank)',
-        layer: 'L1',
-        type: 'Model / Paper',
-        epistemic: 'Established',
-        status: 'Nature Medicine 2025',
-        summary: 'Plasma proteomics across tens of thousands of UK Biobank participants mapped organ-specific biological age, revealing ~20% of adults have accelerated aging in at least one distinct organ.',
-        bottleneckNote: 'Strong predictive power; interventional proof that reversing a clock extends human lifespan is still needed.',
-        links: [
-          { label: 'Nature Med DOI', url: 'https://doi.org/10.1038/s41591-025-03798-1' },
-          { label: 'UK Biobank', url: 'https://www.ukbiobank.ac.uk/' }
-        ]
-      },
-      {
-        id: 'arpa-h-prospr',
-        name: 'ARPA-H PROSPR Program',
-        layer: 'L1',
-        type: 'Federal Program / Prize',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Active ($144M · 7 Teams)',
-        summary: 'Federal initiative across 7 funded research teams validating in-home trial frameworks and 1–3 year Intrinsic Capacity biomarkers (testing agents including rapamycin and semaglutide) instead of decades-long disease endpoints.',
-        bottleneckNote: 'Directly attacks the #1 institutional bottleneck: breaking the 20-year human trial feedback loop.',
-        links: [
-          { label: 'ARPA-H PROSPR', url: 'https://arpa-h.gov/explore-funding/programs/prospr' }
-        ]
-      },
-      {
-        id: 'biomarkers-consortium',
-        name: 'Biomarkers of Aging Consortium & ComputAgeBench',
-        layer: 'L1',
-        type: 'Dataset / Benchmark',
-        epistemic: 'Established',
-        status: 'Active Benchmark',
-        summary: 'Open consortium and benchmarking suite pushing epigenetic and multi-omic aging clocks from correlative age predictors toward uncertainty-aware, causally validated clinical biomarkers.',
-        bottleneckNote: 'Key standardizer separating damaging molecular drift from protective adaptations.',
-        links: [
-          { label: 'Consortium', url: 'https://www.agingconsortium.org/' },
-          { label: 'ComputAge GitHub', url: 'https://github.com/ComputationalAgingLab/ComputAge' },
-          { label: 'Hugging Face', url: 'https://huggingface.co/datasets/computage/computage_bench' }
-        ]
-      },
-      {
-        id: 'xprize-healthspan',
-        name: 'XPRIZE Healthspan',
-        layer: 'L1',
-        type: 'Federal Program / Prize',
-        epistemic: 'Open Unknown',
-        status: 'Active ($101M · 20 Finalists)',
-        summary: 'Global $101M competition now in active 2026–2029 clinical trials across 20 finalist teams aiming to restore muscle, cognitive, and immune function by ≥10 years in adults aged 50–90.',
-        bottleneckNote: 'Forces teams beyond theoretical risk clocks to prove hard functional rejuvenation in humans.',
-        links: [
-          { label: 'XPRIZE Page', url: 'https://www.xprize.org/prizes/healthspan' }
-        ]
-      },
-      {
-        id: 'tahoe-100m',
-        name: 'Tahoe-100M & Arc Virtual Cell Atlas',
-        layer: 'L2',
-        type: 'Dataset / Benchmark',
-        epistemic: 'Established',
-        status: 'Cell 2026 / Open',
-        summary: 'Open-sourced dataset of 100 million single cells across ~60,000 drug perturbation experiments (>1,200 drugs, 50 cancer models), paired with scBaseCount in the Arc Virtual Cell Atlas.',
-        bottleneckNote: 'Massive scale unlock, but derived from cancer cell lines—aged primary human organoid atlases remain the missing gap.',
-        links: [
-          { label: 'Cell 2026 DOI', url: 'https://doi.org/10.1016/j.cell.2026.08.035' },
-          { label: 'bioRxiv 2025', url: 'https://doi.org/10.1101/2025.02.20.639398' },
-          { label: 'Atlas GitHub', url: 'https://github.com/ArcInstitute/arc-virtual-cell-atlas' }
-        ]
-      },
-      {
-        id: 'lila-sciences',
-        name: 'Lila Sciences ("AI Science Factories")',
-        layer: 'L2',
-        type: 'Self-Driving Lab / Delivery',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Scaling (>$500M + $100M AWS)',
-        summary: 'Flagship Pioneering spinout combining multimodal reasoning (Lila Iris) with automated robotic wet labs; in Dec 2026 partnered with Amazon on $100M Amazon Discovery Labs for industrial autonomous experimentation.',
-        bottleneckNote: 'Compresses wet-lab iteration loops; needs deployment on complex aged primary human tissues.',
-        links: [
-          { label: 'Lila Sciences', url: 'https://www.lila.ai/' }
-        ]
-      },
-      {
-        id: 'futurehouse',
-        name: 'FutureHouse (Autonomous AI Scientist)',
-        layer: 'L2',
-        type: 'Self-Driving Lab / Delivery',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Active Nonprofit',
-        summary: 'Eric Schmidt-backed lab building specialized biological AI agents (Robin, Falcon, Finch) that propose hypotheses, direct wet-lab validation, and identified candidate molecules for dry AMD.',
-        bottleneckNote: 'Early proof that end-to-end agentic discovery works on real age-related eye pathology.',
-        links: [
-          { label: 'FutureHouse', url: 'https://www.futurehouse.org/' }
-        ]
-      },
-      {
-        id: 'virtual-cell-challenge',
-        name: 'Arc Virtual Cell Challenge (2025–2026)',
-        layer: 'L3',
-        type: 'Dataset / Benchmark',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Cell 2026 / Annual',
-        summary: 'Definitive benchmark for cellular foundation models. In 2026, it jumped to zero-shot CRISPRi perturbation prediction across 6 completely unseen human cell lines.',
-        bottleneckNote: 'Strong progress at 24h single-cell gene expression; still far from multi-organ physiological simulation.',
-        links: [
-          { label: 'Official Site', url: 'https://virtualcellchallenge.org/' },
-          { label: 'Cell 2026 DOI', url: 'https://doi.org/10.1016/j.cell.2026.08.004' },
-          { label: 'GitHub', url: 'https://github.com/ArcInstitute/arc-virtual-cell-atlas/tree/main/virtual-cell-challenge' }
-        ]
-      },
-      {
-        id: 'cz-benchmarks',
-        name: 'Chan Zuckerberg Initiative cz-benchmarks',
-        layer: 'L3',
-        type: 'Dataset / Benchmark',
-        epistemic: 'Established',
-        status: 'Active / Open',
-        summary: 'Standardized open-source benchmarking infrastructure evaluating virtual cell models across cell clustering, cross-species integration, disease transfer, and perturbation prediction.',
-        bottleneckNote: 'Eliminates cherry-picked evaluation metrics across competing biology foundation models.',
-        links: [
-          { label: 'GitHub', url: 'https://github.com/chanzuckerberg/cz-benchmarks' },
-          { label: 'Docs', url: 'https://chanzuckerberg.github.io/cz-benchmarks/' }
-        ]
-      },
-      {
-        id: 'evo-2',
-        name: 'Evo 2 Genomic Foundation Model',
-        layer: 'L3',
-        type: 'Model / Paper',
-        epistemic: 'Established',
-        status: 'Nature 2026 / Open',
-        summary: 'Arc Institute foundation model modeling DNA, RNA, and protein sequence evolution at whole-genome scale for mutation effect prediction and synthetic circuit design.',
-        bottleneckNote: 'Powerful sequence-level prior; requires pairing with biophysical and organ-level constraints.',
-        links: [
-          { label: 'Nature 2026 DOI', url: 'https://doi.org/10.1038/s41586-026-10176-5' },
-          { label: 'GitHub', url: 'https://github.com/ArcInstitute/evo2' }
-        ]
-      },
-      {
-        id: 'boltz-2',
-        name: 'Boltz-2 (Structure + Binding Affinity)',
-        layer: 'L3',
-        type: 'Model / Paper',
-        epistemic: 'Established',
-        status: 'Open Source 2025',
-        summary: 'Open biomolecular foundation model jointly predicting 3D complex structures and small-molecule binding affinity ~1,000× faster than traditional physics-based FEP.',
-        bottleneckNote: 'Drastically accelerates local drug design, but cannot tell you which systemic aging pathway to target.',
-        links: [
-          { label: 'GitHub', url: 'https://github.com/jwohlwend/boltz' },
-          { label: 'bioRxiv DOI', url: 'https://doi.org/10.1101/2025.06.14.659707' }
-        ]
-      },
-      {
-        id: 'isomorphic-labs',
-        name: 'Isomorphic Labs',
-        layer: 'L3',
-        type: 'Clinical / Biotech',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Commercial',
-        summary: 'Google DeepMind spin-off commercializing successor architectures to AlphaFold 3 for high-precision molecular docking, antibody design, and pharmaceutical discovery pipelines.',
-        bottleneckNote: 'Best-in-class molecular design engine; still subject to wet-lab validation and human clinical translation.',
-        links: [
-          { label: 'Isomorphic Labs', url: 'https://www.isomorphiclabs.com/' }
-        ]
-      },
-      {
-        id: 'gpt-4b-micro',
-        name: 'OpenAI + Retro Biosciences (GPT-4b micro)',
-        layer: 'L4',
-        type: 'Model / Paper',
-        epistemic: 'Engineering Extrapolation',
-        status: 'In Vitro Validated (2025)',
-        summary: 'Specialized protein-design model that engineered RetroSOX and RetroKLF (>100 mutations from wild-type), driving >50× higher stem cell reprogramming markers and reduced DNA damage in vitro.',
-        bottleneckNote: 'Milestone proof of AI protein leaps, but purely in vitro—in vivo safety, delivery, and tumor guardrails remain open.',
-        links: [
-          { label: 'OpenAI Post', url: 'https://openai.com/index/accelerating-life-sciences-research' },
-          { label: 'Retro Science', url: 'https://www.retro.bio/science' }
-        ]
-      },
-      {
-        id: 'life-bio-er100',
-        name: 'Life Biosciences ER-100 (First Human Reprogramming)',
-        layer: 'L4',
-        type: 'Clinical / Biotech',
-        epistemic: 'Open Unknown',
-        status: 'Phase 1/2A (Oct 2026)',
-        summary: 'First FDA-cleared human partial epigenetic reprogramming trial (AAV inducible OSK + doxycycline switch in glaucoma/optic neuropathies). Oct 2026 interim data showed clean Dose 1 safety & early visual signals in 2 patients.',
-        bottleneckNote: 'Historic first human data point; localized to eye—long-term durability, cancer safety, and systemic scaling remain unproven.',
-        links: [
-          { label: 'NCT07290244', url: 'https://clinicaltrials.gov/study/NCT07290244' },
-          { label: 'Life Biosciences', url: 'https://www.lifebiosciences.com/' }
-        ]
-      },
-      {
-        id: 'newlimit',
-        name: 'NewLimit (mRNA/LNP Reprogramming)',
-        layer: 'L4',
-        type: 'Clinical / Biotech',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Series C ($435M)',
-        summary: 'Uses transient mRNA transcription factor cocktails delivered via LNPs to restore youthful function in aged human liver hepatocytes, expanding into vascular and immune cells.',
-        bottleneckNote: 'Transient mRNA avoids permanent viral edits, but extrahepatic systemic targeting beyond liver is the next hurdle.',
-        links: [
-          { label: 'NewLimit', url: 'https://www.newlimit.com/' },
-          { label: 'Research Blog', url: 'https://blog.newlimit.com/' }
-        ]
-      },
-      {
-        id: 'retro-biosciences',
-        name: 'Retro Biosciences (RTR242 + Pipeline)',
-        layer: 'L4',
-        type: 'Clinical / Biotech',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Phase 1 Australia',
-        summary: 'Multi-track longevity company with oral lysosomal/autophagy candidate RTR242 expanding Phase 1 dosing cohorts, backed by automated wet labs and a $1.8B pre-money valuation.',
-        bottleneckNote: 'Tests whether small-molecule cellular garbage clearance translates cleanly to human neurodegeneration.',
-        links: [
-          { label: 'Retro Bio', url: 'https://www.retro.bio/' },
-          { label: 'Science', url: 'https://www.retro.bio/science' }
-        ]
-      },
-      {
-        id: 'altos-labs',
-        name: 'Altos Labs',
-        layer: 'L4',
-        type: 'Clinical / Biotech',
-        epistemic: 'Open Unknown',
-        status: 'Preclinical ($3B)',
-        summary: 'Best-capitalized longevity research institute focusing on foundational cellular rejuvenation, partial reprogramming mechanics, and senescence biology.',
-        bottleneckNote: 'Deep basic science moat, but no publicly registered human clinical trials yet as of Dec 2026.',
-        links: [
-          { label: 'Altos Labs', url: 'https://www.altoslabs.com/' }
-        ]
-      },
-      {
-        id: 'ai-aav-delivery',
-        name: 'AI-Engineered AAV Capsids (Dyno & Apertura)',
-        layer: 'L4',
-        type: 'Self-Driving Lab / Delivery',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Preclinical / Partnered',
-        summary: 'ML-designed viral capsids targeting receptors like hTfR1 to cross the human blood-brain barrier via simple IV injection while evading neutralizing antibodies.',
-        bottleneckNote: 'Solves tropism and BBB entry, though single-dose AAV immunogenicity still limits lifelong re-dosing.',
-        links: [
-          { label: 'Dyno Tx', url: 'https://dynotx.com/' },
-          { label: 'Apertura GTX', url: 'https://aperturagtx.com/' }
-        ]
-      },
-      {
-        id: 'loyal-fda',
-        name: 'Loyal (LOY-002 Canine Longevity)',
-        layer: 'L5',
-        type: 'Clinical / Biotech',
-        epistemic: 'Established',
-        status: 'FDA RXE + TAS Accepted',
-        summary: 'Veterinary longevity biotech targeting metabolic dysfunction in senior dogs; secured FDA Reasonable Expectation of Effectiveness and Target Animal Safety alongside its 1,300-dog STAY trial.',
-        bottleneckNote: 'Crucial regulatory precedent showing the FDA can evaluate lifespan-extension drugs without a single narrow disease label.',
-        links: [
-          { label: 'Loyal', url: 'https://loyal.com/' }
-        ]
-      },
-      {
-        id: 'afar-tame',
-        name: 'AFAR TAME Trial Blueprint',
-        layer: 'L5',
-        type: 'Federal Program / Prize',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Regulatory Blueprint',
-        summary: 'Landmark proposed clinical trial design testing whether metformin delays multiple chronic age-related diseases simultaneously via a composite multi-morbidity endpoint.',
-        bottleneckNote: 'Still the conceptual North Star for getting systemic aging recognized in human regulatory pathways.',
-        links: [
-          { label: 'AFAR TAME', url: 'https://www.afar.org/tame-trial' }
-        ]
-      },
-      {
-        id: 'united-therapeutics-xeno',
-        name: 'United Therapeutics (EXPAND & EXTEND Trials)',
-        layer: 'Radical',
-        type: 'Radical Replacement',
-        epistemic: 'Established',
-        status: 'FDA Clinical Trials',
-        summary: 'Launched formal FDA-cleared human clinical trials for 10-gene-edited pig kidneys (UKidney) and thymus-conditioned UThymoKidney (first EXTEND transplant at NYU Langone).',
-        bottleneckNote: 'Proves organ replacement is clinically real; eliminating chronic immunosuppression remains the key long-term unlock.',
-        links: [
-          { label: 'United Tx', url: 'https://www.unither.com/' },
-          { label: 'Pipeline', url: 'https://pipeline.unither.com/' }
-        ]
-      },
-      {
-        id: 'egenesis-xeno',
-        name: 'eGenesis Gene-Edited Porcine Kidneys',
-        layer: 'Radical',
-        type: 'Radical Replacement',
-        epistemic: 'Established',
-        status: '>1 Yr Human Survival',
-        summary: 'Achieved over a full year of dialysis-free survival in a living human recipient of a multiplexed gene-edited pig kidney at Massachusetts General Hospital.',
-        bottleneckNote: 'Demonstrates durable cross-species organ function in a living human.',
-        links: [
-          { label: 'eGenesis', url: 'https://egenesisbio.com/' }
-        ]
-      },
-      {
-        id: 'cellbricks-bioprint',
-        name: 'Cellbricks Therapeutics (Vascularized 3D Bioprinting)',
-        layer: 'Radical',
-        type: 'Radical Replacement',
-        epistemic: 'Engineering Extrapolation',
-        status: 'Large-Animal Validated',
-        summary: 'Demonstrated biofabricated autologous soft-tissue implants achieving full host blood-vessel integration to the core in large-animal studies ahead of reconstructive human trials.',
-        bottleneckNote: 'Proves vascular integration in soft tissue; printing dense whole solid organs (heart/liver) remains unsolved.',
-        links: [
-          { label: 'Cellbricks', url: 'https://cellbricks-therapeutics.com/' }
-        ]
-      },
-      {
-        id: 'arpa-h-front-brains',
-        name: 'ARPA-H FRONT & BRAINS (Brain Tissue Replacement)',
-        layer: 'Radical',
-        type: 'Federal Program / Prize',
-        epistemic: 'Open Unknown',
-        status: 'Active Federal Programs',
-        summary: 'Led by Jean Hébert, developing stem-cell-derived layered precursor neural grafts to incrementally replace damaged neocortex (FRONT) and deeper brain structures (BRAINS).',
-        bottleneckNote: 'Ultimate "Ship of Theseus" test for structural brain aging—functional wiring without cognitive loss is still an open frontier.',
-        links: [
-          { label: 'ARPA-H FRONT', url: 'https://arpa-h.gov/explore-funding/programs/front' },
-          { label: 'ARPA-H BRAINS', url: 'https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains' }
-        ]
-      }
-    ];
-
-    const BASELINE_LOGS = [
-      {
-        date: '2026-12-08',
-        title: 'Automation Test Run Verified (Dec 2026 Enrichments)',
-        layer: 'L1 & L2',
-        impact: 'Added Dec 2026 Lila Sciences–Amazon Discovery Labs ($100M) autonomous-lab partnership, ARPA-H PROSPR 7 funded teams, and XPRIZE Healthspan 20 active clinical finalist trials. No epistemic promotions yet.'
-      },
-      {
-        date: '2026-12-08',
-        title: 'Initial First-Principles Baseline Compiled',
-        layer: 'All Layers',
-        impact: 'Established 24 verified anchor sources across virtual cells, causal clocks, ER-100 human reprogramming, self-driving labs, xenotransplantation, and ARPA-H FRONT/BRAINS.'
-      }
-    ];
+    const VALID_LAYERS = new Set(Object.keys(LAYER_LABELS));
+    const VALID_EPISTEMICS = new Set(['Established', 'Engineering Extrapolation', 'Open Unknown']);
 
     const PIPELINE_STAGES = [
       {
@@ -1024,7 +786,7 @@
         title: '1. Target Discovery',
         leverage: 'High AI Leverage',
         kind: 'Bits-heavy',
-        aiDoes: 'Finds multi-omic aging signatures, causal gene graphs, and cell-state trajectories across 100M+ cells (Tahoe-100M, UK Biobank).',
+        aiDoes: 'Finds multi-omic aging signatures, causal gene graphs, and cell-state trajectories across large cohorts and atlases (Tahoe-100M, UK Biobank).',
         wall: 'Correlative biobank data cannot separate root causes from protective adaptations without perturbational data.',
         layerLink: 'L2'
       },
@@ -1033,8 +795,8 @@
         title: '2. Molecule & Circuit Design',
         leverage: 'Very High AI Leverage',
         kind: 'Bits-dominant',
-        aiDoes: 'Explores vast sequence spaces—e.g., GPT-4b micro making >100 simultaneous mutations to Yamanaka factors (>50× potency in vitro) and Boltz-2 predicting affinity 1,000× faster.',
-        wall: 'In vitro potency does not guarantee in vivo safety, metabolic stability, or tumor-free partial reprogramming.',
+        aiDoes: 'Explores vast sequence spaces—e.g., GPT-4b micro redesigning SOX2/KLF4 for >50x higher reprogramming-marker expression in vitro and Boltz-2 predicting affinity ~1,000x faster than FEP.',
+        wall: 'In vitro marker expression does not guarantee in vivo safety, delivery, durability, or tumor-free partial reprogramming.',
         layerLink: 'L3'
       },
       {
@@ -1042,8 +804,8 @@
         title: '3. Lab & Organoid Testing',
         leverage: 'Medium Leverage',
         kind: 'Bits + Robotics',
-        aiDoes: 'Active-learning agents (Lila Sciences, FutureHouse) direct robotic liquid handlers 24/7 to pick experiments that maximally reduce model uncertainty.',
-        wall: 'Most high-throughput assays still run on cheap cancer cell lines rather than aged primary human multi-cell organoids.',
+        aiDoes: 'Multi-agent reasoning systems (FutureHouse Robin) and autonomous labs (Lila Sciences) accelerate hypothesis selection and assay iteration.',
+        wall: 'Most high-throughput single-cell datasets still rely on immortalized cancer cell lines rather than aged primary human organoids.',
         layerLink: 'L2'
       },
       {
@@ -1051,8 +813,8 @@
         title: '4. In Vivo Delivery',
         leverage: 'Hard Physical Wall',
         kind: 'Atoms-dominant',
-        aiDoes: 'Designs novel AAV capsids (crossing BBB via hTfR1) and ApoE-evading ionizable lipids for extrahepatic LNP targeting.',
-        wall: 'Liver sequestration (>90% of standard LNPs), immune neutralization blocking AAV re-dosing, and reaching stiff extracellular matrices.',
+        aiDoes: 'Guides capsid and ionizable lipid engineering for tissue tropism (Dyno ML-guided AAVs, extrahepatic LNP formulations).',
+        wall: 'Liver sequestration of standard LNPs, single-dose AAV immunogenicity limiting re-dosing, and reaching stiff extracellular matrices.',
         layerLink: 'L4'
       },
       {
@@ -1060,8 +822,8 @@
         title: '5. Human Trials & Reg',
         leverage: 'Time & Policy Wall',
         kind: 'Time / Institutional',
-        aiDoes: 'Builds digital twin control arms and stratifies fast-aging organ subgroups to cut trial size 2–5×.',
-        wall: 'Human lifespan takes decades to measure directly; requires FDA qualification of short-term causal resilience endpoints (ARPA-H PROSPR).',
+        aiDoes: 'Assists patient stratification and subgroup modeling across multi-omic cohorts.',
+        wall: 'Human lifespan takes decades to measure directly; requires regulatory qualification of short-term resilience or multi-morbidity endpoints (ARPA-H PROSPR, TAME).',
         layerLink: 'L5'
       }
     ];
@@ -1070,93 +832,223 @@
       { title: '1. Hardware Wear (Molecular Garbage)', tag: 'Established', body: 'Somatic DNA mutations, misfolded protein aggregates (lysosomal/autophagy decline), and spontaneous sugar crosslinks stiffening extracellular collagen and elastin—which cells lack enzymes to clean up.' },
       { title: '2. Software Corruption (Epigenetic Drift)', tag: 'Established', body: 'Chemical bookmarks telling each cell which DNA chapters to read smudge over decades of repair and stress, causing noisy gene expression and loss of youthful identity.' },
       { title: '3. Workforce Collapse (Cellular Attrition)', tag: 'Established', body: 'Zombie senescent cells secreting inflammatory toxins (SASP), shrinking stem-cell repair pools, and mutated mitochondria starving high-energy organs.' },
-      { title: '4. Network Collapse (Systemic Failure)', tag: 'Established', body: 'Organs age at different speeds (~20% of adults have ≥1 rapidly aging organ). Failing immune or vascular systems cascade into brain, heart, and metabolic decline.' }
+      { title: '4. Network Collapse (Systemic Failure)', tag: 'Established', body: 'Organs age at different speeds (nearly 20% of adults show strongly accelerated aging in at least one organ in Nature 2023). Failing immune or vascular systems cascade into brain, heart, and metabolic decline.' }
     ];
 
     const TRAPS = [
-      { title: 'The "AlphaFold Fallacy"', text: 'Static protein geometry had 50 years of clean PDB data and crisp physics; whole-organism aging is dynamic, out-of-equilibrium, and data-sparse.' },
+      { title: 'The "AlphaFold Fallacy"', text: 'Static protein geometry had decades of clean PDB data and crisp physics; whole-organism aging is dynamic, out-of-equilibrium, and data-sparse.' },
       { title: 'Biobank Correlation ≠ Causation', text: 'Perturbing a blood protein strongly correlated with mortality can actively harm patients if that protein was the body’s protective stress response.' },
-      { title: 'Overfitting to Mice & Cancer Cells', text: 'Immortalized cancer cell lines are evolved not to age, and 2-year-lived inbred mice routinely produce false positives that fail in humans.' },
-      { title: 'Ignoring the "Delivery Tax" & Cancer Risk', text: 'A 50× stronger reprogramming factor in a dish is not a therapy; getting it selectively into aged organs without triggering teratomas is often 10× harder.' },
+      { title: 'Overfitting to Mice & Cancer Cells', text: 'Immortalized cancer cell lines are evolved not to age, and short-lived inbred mice routinely produce false positives that fail in humans.' },
+      { title: 'Ignoring the "Delivery Tax" & Cancer Risk', text: 'Higher reprogramming-marker expression in a dish is not a therapy; delivering factors selectively into aged human organs without triggering tumors is substantially harder.' },
       { title: 'Forgetting Extracellular Hardware', text: 'Even perfect cellular rejuvenation leaves stiffened arteries, calcified valves, and fibrotic scars unless paired with ECM repair or tissue replacement.' }
     ];
 
     const BOTTLENECKS = [
-      { rank: '01', layer: 'L1', title: 'Validated Causal Human Biomarkers', desc: 'Breaking the 20-year human feedback loop with 2–3 year resilience & causal multi-omic endpoints trusted by regulators.' },
-      { rank: '02', layer: 'L2', title: 'Primary Aged Human Perturbational Data', desc: 'Moving virtual cell training data beyond cancer cell lines (Tahoe-100M) into aged human organoids with negative results.' },
+      { rank: '01', layer: 'L1', title: 'Validated Causal Human Biomarkers', desc: 'Breaking the multi-decade human feedback loop with short-timescale resilience & causal multi-omic endpoints trusted by regulators.' },
+      { rank: '02', layer: 'L2', title: 'Primary Aged Human Perturbational Data', desc: 'Moving virtual cell training data beyond cancer cell lines (Tahoe-100M) into primary aged human organoids with negative results.' },
       { rank: '03', layer: 'L4', title: 'Safe, Re-dosable Extrahepatic Delivery', desc: 'Getting genetic & mRNA payloads repeatedly to brain, heart, muscle, and vasculature without liver trapping or immune rejection.' },
       { rank: '04', layer: 'L3', title: 'Multi-Scale Sim-to-Real Verification', desc: 'Fusing foundation models with biophysics to predict organ-level toxicity and cancer risk before human trials.' },
       { rank: '05', layer: 'Radical', title: 'Extracellular & Structural Rejuvenation', desc: 'Solving arterial/ECM stiffening, fibrosis, micro-vascularized bioprinting, and progressive tissue/brain replacement.' }
     ];
 
-    const ROADMAP = [
-      {
-        phase: 'Near-Term · 2027–2030',
-        subtitle: 'Fast Feedback & Localized Organs',
-        epistemic: 'Engineering Extrapolation',
-        items: [
-          'Phase 1/2 readouts from localized partial reprogramming (eye ER-100, liver mRNA, joints).',
-          'First veterinary longevity approval (Loyal LOY-002) & routine clinical pig-kidney xenotransplants.',
-          'First large perturbational atlases of aged primary human organoids from self-driving labs.',
-          'ARPA-H PROSPR & XPRIZE Healthspan establish FDA-credible multi-system resilience endpoints.'
-        ]
-      },
-      {
-        phase: 'Medium-Term · 2030–2035',
-        subtitle: 'Systemic Combos & Organ Swaps',
-        epistemic: 'Engineering Extrapolation',
-        items: [
-          'Re-dosable extrahepatic LNPs reaching muscle, immune cells, vasculature, and brain.',
-          'FDA acceptance of validated surrogate multi-morbidity endpoints for preventive trials.',
-          'AI-personalized multi-target regimens matched to organ-specific proteomic clocks.',
-          'Plausible 5–15 year extensions in healthy active lifespan & standardized biofabricated soft tissues.'
-        ]
-      },
-      {
-        phase: 'Long-Term · 2035+',
-        subtitle: 'Comprehensive Reset & Replacement',
-        epistemic: 'Open Unknown',
-        items: [
-          'Whole-body hybrid biophysical + AI physiological simulators predicting multi-year safety.',
-          'Safe enzymatic or nanoscale ECM remodeling to reverse arterial & tissue stiffening.',
-          'Vascularized autologous bioprinted solid organs eliminating lifelong immunosuppression.',
-          'Clinically proven progressive neural tissue repair (descendants of ARPA-H FRONT & BRAINS).'
-        ]
-      }
-    ];
-
+    let baselineEntries = [];
+    let baselineLogs = [];
+    let roadmapPhases = [];
     let customEntries = [];
     let customLogs = [];
     let selectedPipeline = 'p1';
 
+    function isPlainObject(v) {
+      return v !== null && typeof v === 'object' && !Array.isArray(v);
+    }
+
+    function safeHttpUrl(u) {
+      if (typeof u !== 'string') return null;
+      const trimmed = u.trim();
+      if (!trimmed) return null;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch {}
+      return null;
+    }
+
+    function sanitizeLinks(rawLinks) {
+      if (!Array.isArray(rawLinks)) return [];
+      const out = [];
+      for (const item of rawLinks) {
+        if (!isPlainObject(item)) continue;
+        const url = safeHttpUrl(item.url);
+        if (!url) continue;
+        const label = String(item.label || url).trim() || url;
+        out.push({ label, url });
+      }
+      return out;
+    }
+
+    function sanitizeEntry(raw, forceCustom) {
+      if (!isPlainObject(raw)) return null;
+      const name = String(raw.name || '').trim();
+      const summary = String(raw.summary || '').trim();
+      if (!name || !summary) return null;
+      const layer = VALID_LAYERS.has(String(raw.layer)) ? String(raw.layer) : 'L1';
+      const epistemic = VALID_EPISTEMICS.has(String(raw.epistemic)) ? String(raw.epistemic) : 'Open Unknown';
+      const links = sanitizeLinks(raw.links);
+
+      const keyFacts = [];
+      if (Array.isArray(raw.keyFacts)) {
+        for (const f of raw.keyFacts) {
+          if (!isPlainObject(f)) continue;
+          const claim = String(f.claim || '').trim();
+          const sourceUrl = safeHttpUrl(f.sourceUrl);
+          if (!claim || !sourceUrl) continue;
+          keyFacts.push({
+            claim,
+            value: String(f.value || '').trim(),
+            sourceUrl,
+            sourceType: String(f.sourceType || 'secondary').trim(),
+            asOf: String(f.asOf || '').trim()
+          });
+        }
+      }
+
+      const history = [];
+      if (Array.isArray(raw.history)) {
+        for (const h of raw.history) {
+          if (!isPlainObject(h)) continue;
+          const change = String(h.change || '').trim();
+          if (!change) continue;
+          history.push({
+            date: String(h.date || '').trim(),
+            change,
+            sourceUrl: safeHttpUrl(h.sourceUrl) || ''
+          });
+        }
+      }
+
+      return {
+        id: String(raw.id || ('entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+        custom: forceCustom ? true : Boolean(raw.custom),
+        name,
+        layer,
+        type: String(raw.type || 'Model / Paper').trim(),
+        epistemic,
+        status: String(raw.status || 'Tracked').trim(),
+        summary,
+        bottleneckNote: String(raw.bottleneckNote || '').trim(),
+        links,
+        keyFacts,
+        dateAdded: String(raw.dateAdded || '').trim(),
+        lastVerified: String(raw.lastVerified || '').trim(),
+        lastChanged: String(raw.lastChanged || '').trim(),
+        history
+      };
+    }
+
+    function sanitizeLog(raw) {
+      if (!isPlainObject(raw)) return null;
+      const title = String(raw.title || '').trim();
+      const date = String(raw.date || '').trim();
+      if (!title || !date) return null;
+      const changes = [];
+      if (Array.isArray(raw.changes)) {
+        for (const c of raw.changes) {
+          if (!isPlainObject(c)) continue;
+          changes.push({
+            entryId: String(c.entryId || '').trim(),
+            changeType: String(c.changeType || 'correction').trim(),
+            from: String(c.from || '').trim(),
+            to: String(c.to || '').trim(),
+            sourceUrl: safeHttpUrl(c.sourceUrl) || ''
+          });
+        }
+      }
+      const layers = Array.isArray(raw.layers) ? raw.layers.map(x => String(x)) : (raw.layer ? [String(raw.layer)] : []);
+      const noChangeLayers = Array.isArray(raw.noChangeLayers) ? raw.noChangeLayers.map(x => String(x)) : [];
+      return {
+        date,
+        runType: String(raw.runType || 'local').trim(),
+        title,
+        layers,
+        changes,
+        summary: String(raw.summary || raw.impact || '').trim(),
+        noChangeLayers
+      };
+    }
+
+    function sanitizeCustomList(rawList, itemFn) {
+      if (!Array.isArray(rawList)) return [];
+      const res = [];
+      for (const item of rawList) {
+        const clean = itemFn(item, true);
+        if (clean) res.push(clean);
+      }
+      return res;
+    }
+
     function loadStorage() {
       try {
-        customEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || '[]');
-        customLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        const rawEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || '[]');
+        customEntries = sanitizeCustomList(rawEntries, sanitizeEntry);
+      } catch {
+        customEntries = [];
+      }
+      try {
+        const rawLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        customLogs = sanitizeCustomList(rawLogs, sanitizeLog);
+      } catch {
+        customLogs = [];
+      }
+      try {
         const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
-      } catch {
-        customEntries = [];
-        customLogs = [];
-      }
-    }
-
-    function saveStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(customEntries));
-        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(customLogs));
       } catch {}
     }
 
-    function allEntries() { return [...customEntries, ...BASELINE_ENTRIES]; }
-    function allLogs() { return [...customLogs, ...BASELINE_LOGS]; }
+    function saveStorage() {
+      const validEntries = sanitizeCustomList(customEntries, sanitizeEntry);
+      const validLogs = sanitizeCustomList(customLogs, sanitizeLog);
+      customEntries = validEntries;
+      customLogs = validLogs;
+      try {
+        localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(validEntries));
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(validLogs));
+      } catch {}
+    }
+
+    function clearLocalData() {
+      customEntries = [];
+      customLogs = [];
+      try {
+        localStorage.removeItem(STORAGE_KEY_ENTRIES);
+        localStorage.removeItem(STORAGE_KEY_LOGS);
+      } catch {}
+      renderAll();
+      updateExportPreview();
+      const statusEl = document.getElementById('syncStatus');
+      if (statusEl) statusEl.textContent = 'Cleared local browser entries and log items ✓';
+    }
+
+    function allEntries() { return [...customEntries, ...baselineEntries]; }
+    function allLogs() {
+      return [...customLogs, ...baselineLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    }
 
     function epistemicClass(ep) {
       if (ep === 'Established') return 'chip-established';
       if (ep === 'Engineering Extrapolation') return 'chip-extrapolation';
       return 'chip-unknown';
+    }
+
+    function changeTypeClass(ct) {
+      if (ct === 'added' || ct === 'epistemic-promotion') return 'chip-established';
+      if (ct === 'epistemic-demotion' || ct === 'retired') return 'chip-unknown';
+      if (ct === 'correction' || ct === 'link-fix') return 'chip-extrapolation';
+      return 'chip-accent';
     }
 
     function escapeHtml(str) {
@@ -1166,6 +1058,12 @@
     function entryToMarkdownRow(e) {
       const linksMd = (e.links || []).map(l => `[${l.label}](${l.url})`).join(' · ');
       return `| **${e.name}** | ${e.type} | ${linksMd} | ${e.status} | ${e.summary} |`;
+    }
+
+    function updateHeaderDate() {
+      const logs = allLogs();
+      const newest = logs.length > 0 ? logs[0].date : '–';
+      document.getElementById('lastUpdatedLabel').textContent = `Last Updated: ${newest}`;
     }
 
     function renderExplorer() {
@@ -1180,20 +1078,25 @@
         if (ep !== 'all' && e.epistemic !== ep) return false;
         if (type !== 'all' && e.type !== type) return false;
         if (q) {
-          const hay = `${e.name} ${e.summary} ${e.bottleneckNote} ${e.status} ${e.type} ${LAYER_LABELS[e.layer] || ''}`.toLowerCase();
+          const linksHay = (e.links || []).map(l => `${l.label} ${l.url}`).join(' ');
+          const factsHay = (e.keyFacts || []).map(f => `${f.claim} ${f.value} ${f.sourceUrl}`).join(' ');
+          const hay = `${e.id} ${e.name} ${e.summary} ${e.bottleneckNote} ${e.status} ${e.type} ${LAYER_LABELS[e.layer] || ''} ${linksHay} ${factsHay}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('tabCount').textContent = entries.length;
+      document.getElementById('tabCount').textContent = String(entries.length);
       document.getElementById('resultSummary').textContent = `Showing ${filtered.length} of ${entries.length} tracked sources`;
       const customBadge = document.getElementById('customBadge');
-      if (customEntries.length > 0) {
+      const clearInlineBtn = document.getElementById('clearLocalInlineBtn');
+      if (customEntries.length > 0 || customLogs.length > 0) {
         customBadge.textContent = `${customEntries.length} local custom`;
         customBadge.classList.remove('hidden');
+        clearInlineBtn.classList.remove('hidden');
       } else {
         customBadge.classList.add('hidden');
+        clearInlineBtn.classList.add('hidden');
       }
 
       const grid = document.getElementById('cardsGrid');
@@ -1211,8 +1114,28 @@
           `<a class="link-pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} <span aria-hidden="true">↗</span></a>`
         ).join('');
 
+        const hasDrawer = (e.keyFacts && e.keyFacts.length > 0) || (e.history && e.history.length > 0);
+        const drawerHtml = hasDrawer ? `
+          <details class="facts-drawer">
+            <summary>Verified facts (${(e.keyFacts || []).length}) &amp; history (${(e.history || []).length})${e.lastVerified ? ` · verified ${escapeHtml(e.lastVerified)}` : ''}</summary>
+            ${(e.keyFacts || []).map(f => `
+              <div class="fact-item">
+                <strong>${escapeHtml(f.value || f.sourceType)}</strong> — ${escapeHtml(f.claim)}
+                <span class="mono" style="margin-left:4px;">[${escapeHtml(f.sourceType)}${f.asOf ? ` · ${escapeHtml(f.asOf)}` : ''}]</span>
+                <a href="${escapeHtml(f.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:4px;">source ↗</a>
+              </div>
+            `).join('')}
+            ${(e.history || []).slice().reverse().map(h => `
+              <div class="fact-item">
+                <span class="mono">${escapeHtml(h.date)}</span>: ${escapeHtml(h.change)}
+                ${h.sourceUrl ? `<a href="${escapeHtml(h.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:4px;">link ↗</a>` : ''}
+              </div>
+            `).join('')}
+          </details>
+        ` : '';
+
         return `
-          <article class="card source-card">
+          <article class="card source-card" data-entry-id="${escapeHtml(e.id)}">
             <div class="source-top">
               <div class="badge-row">
                 <span class="chip chip-accent">${escapeHtml(LAYER_LABELS[e.layer] || e.layer)}</span>
@@ -1227,6 +1150,7 @@
               </div>
               <p class="source-summary">${escapeHtml(e.summary)}</p>
               ${e.bottleneckNote ? `<p class="bottleneck-note"><strong>Bottleneck lens:</strong> ${escapeHtml(e.bottleneckNote)}</p>` : ''}
+              ${drawerHtml}
             </div>
             <div class="source-footer">
               <div class="links-row">${linksHtml}</div>
@@ -1254,9 +1178,62 @@
         btn.addEventListener('click', () => {
           customEntries = customEntries.filter(x => x.id !== btn.dataset.deleteId);
           saveStorage();
-          renderExplorer();
-          renderRoadmap();
+          renderAll();
         });
+      });
+    }
+
+    function renderChangelog() {
+      const logs = allLogs();
+      const entriesById = new Map(allEntries().map(e => [e.id, e]));
+      document.getElementById('logCount').textContent = String(logs.length);
+
+      document.getElementById('changelogList').innerHTML = logs.map(l => {
+        const layersHtml = (l.layers || []).map(ly => `<span class="chip chip-accent">${escapeHtml(ly)}</span>`).join(' ');
+        const noChangeHtml = (l.noChangeLayers && l.noChangeLayers.length > 0)
+          ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">No change: ${escapeHtml(l.noChangeLayers.join(', '))}</div>`
+          : '';
+        const changesHtml = (l.changes && l.changes.length > 0)
+          ? `<ul class="change-list">${l.changes.map(c => {
+              const target = entriesById.get(c.entryId);
+              const label = target ? target.name : (c.entryId || 'General');
+              return `
+                <li class="change-item">
+                  <div class="change-top">
+                    <button type="button" class="change-link-btn" data-jump-entry="${escapeHtml(c.entryId)}">${escapeHtml(label)} →</button>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span class="chip ${changeTypeClass(c.changeType)}">${escapeHtml(c.changeType)}</span>
+                      ${c.sourceUrl ? `<a href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;">source ↗</a>` : ''}
+                    </div>
+                  </div>
+                  <div style="color:var(--muted);">
+                    ${c.from ? `<span>${escapeHtml(c.from)}</span> <strong>→</strong> ` : ''}
+                    <span style="color:var(--fg);">${escapeHtml(c.to)}</span>
+                  </div>
+                </li>
+              `;
+            }).join('')}</ul>`
+          : '';
+
+        return `
+          <div class="detail-box">
+            <div class="badge-row" style="margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="mono" style="font-size:12px;font-weight:600;color:var(--primary);">${escapeHtml(l.date)}</span>
+                <span class="chip chip-muted">${escapeHtml(l.runType || 'weekly')}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">${layersHtml}</div>
+            </div>
+            <div style="font-size:14.5px;font-weight:600;margin-bottom:4px;">${escapeHtml(l.title)}</div>
+            <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;">${escapeHtml(l.summary)}</p>
+            ${changesHtml}
+            ${noChangeHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-jump-entry]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToEntry(btn.dataset.jumpEntry));
       });
     }
 
@@ -1276,7 +1253,7 @@
         });
       });
 
-      const current = PIPELINE_STAGES.find(s => s.id === selectedPipeline);
+      const current = PIPELINE_STAGES.find(s => s.id === selectedPipeline) || PIPELINE_STAGES[0];
       document.getElementById('pipelineDetail').innerHTML = `
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
           <div style="font-weight:600;font-size:14px;">${escapeHtml(current.title)} — <span style="color:var(--primary)">${escapeHtml(current.kind)}</span></div>
@@ -1335,36 +1312,41 @@
         btn.addEventListener('click', () => jumpToLayer(btn.dataset.jumpLayer));
       });
 
-      document.getElementById('roadmapPhases').innerHTML = ROADMAP.map(r => `
+      document.getElementById('roadmapPhases').innerHTML = roadmapPhases.map(r => `
         <div class="card">
           <div class="badge-row" style="margin-bottom:8px;">
             <span class="mono" style="font-size:12px;font-weight:600;color:var(--primary);">${escapeHtml(r.phase)}</span>
             <span class="chip ${epistemicClass(r.epistemic)}">${escapeHtml(r.epistemic)}</span>
           </div>
           <h3 style="margin:0;font-size:14.5px;font-weight:600;">${escapeHtml(r.subtitle)}</h3>
-          <ul class="roadmap-list">${r.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+          <ul class="roadmap-list">${(r.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
         </div>
       `).join('');
     }
 
-    function renderChangelog() {
-      const logs = allLogs();
-      document.getElementById('logCount').textContent = logs.length;
-      document.getElementById('changelogList').innerHTML = logs.map(l => `
-        <div class="detail-box">
-          <div class="badge-row" style="margin-bottom:4px;">
-            <span class="mono" style="font-size:12px;font-weight:600;color:var(--primary);">${escapeHtml(l.date)}</span>
-            <span class="chip chip-accent">${escapeHtml(l.layer)}</span>
-          </div>
-          <div style="font-size:14px;font-weight:600;margin-bottom:3px;">${escapeHtml(l.title)}</div>
-          <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;">${escapeHtml(l.impact)}</p>
-        </div>
-      `).join('');
+    function safeRender(fn, label) {
+      try {
+        fn();
+      } catch (err) {
+        console.error(`Render error (${label}):`, err);
+      }
+    }
+
+    function renderAll() {
+      safeRender(updateHeaderDate, 'header');
+      safeRender(renderExplorer, 'explorer');
+      safeRender(renderChangelog, 'changelog');
+      safeRender(renderPrinciples, 'principles');
+      safeRender(renderRoadmap, 'roadmap');
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
-      ['explorer', 'principles', 'roadmap', 'changelog'].forEach(t => {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      ['explorer', 'changelog', 'principles', 'roadmap'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
       });
     }
@@ -1375,7 +1357,23 @@
       document.getElementById('typeFilter').value = 'all';
       document.getElementById('searchInput').value = '';
       switchTab('explorer');
-      renderExplorer();
+      safeRender(renderExplorer, 'explorer');
+    }
+
+    function jumpToEntry(entryId) {
+      if (!entryId) return;
+      document.getElementById('layerFilter').value = 'all';
+      document.getElementById('epistemicFilter').value = 'all';
+      document.getElementById('typeFilter').value = 'all';
+      document.getElementById('searchInput').value = '';
+      switchTab('explorer');
+      safeRender(renderExplorer, 'explorer');
+      const card = document.querySelector(`[data-entry-id="${CSS.escape(entryId)}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('card-highlight');
+        setTimeout(() => card.classList.remove('card-highlight'), 2200);
+      }
     }
 
     function updateExportPreview() {
@@ -1386,10 +1384,15 @@
       document.getElementById('exportPreview').value = header + target.map(entryToMarkdownRow).join('\n');
     }
 
+    function closeAllModals() {
+      document.getElementById('addModal').classList.add('hidden');
+      document.getElementById('syncModal').classList.add('hidden');
+    }
+
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     ['searchInput', 'layerFilter', 'epistemicFilter', 'typeFilter'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderExplorer);
-      document.getElementById(id).addEventListener('change', renderExplorer);
+      document.getElementById(id).addEventListener('input', () => safeRender(renderExplorer, 'explorer'));
+      document.getElementById(id).addEventListener('change', () => safeRender(renderExplorer, 'explorer'));
     });
     document.getElementById('toggleFiltersBtn').addEventListener('click', () => {
       document.getElementById('filterControls').classList.toggle('mobile-collapsed');
@@ -1399,7 +1402,7 @@
       document.getElementById('layerFilter').value = 'all';
       document.getElementById('epistemicFilter').value = 'all';
       document.getElementById('typeFilter').value = 'all';
-      renderExplorer();
+      safeRender(renderExplorer, 'explorer');
     });
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
@@ -1411,53 +1414,103 @@
 
     const addModal = document.getElementById('addModal');
     const syncModal = document.getElementById('syncModal');
-    document.getElementById('openAddBtn').addEventListener('click', () => addModal.classList.remove('hidden'));
-    document.getElementById('addLogEntryBtn').addEventListener('click', () => addModal.classList.remove('hidden'));
-    document.getElementById('closeAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
-    document.getElementById('cancelAddBtn').addEventListener('click', () => addModal.classList.add('hidden'));
-
+    document.getElementById('openAddBtn').addEventListener('click', () => {
+      document.getElementById('formError').textContent = '';
+      addModal.classList.remove('hidden');
+    });
+    document.getElementById('addLogEntryBtn').addEventListener('click', () => {
+      document.getElementById('formError').textContent = '';
+      addModal.classList.remove('hidden');
+    });
+    document.getElementById('closeAddModal').addEventListener('click', closeAllModals);
+    document.getElementById('cancelAddBtn').addEventListener('click', closeAllModals);
     document.getElementById('openSyncBtn').addEventListener('click', () => {
       updateExportPreview();
       document.getElementById('syncStatus').textContent = '';
       syncModal.classList.remove('hidden');
     });
-    document.getElementById('closeSyncModal').addEventListener('click', () => syncModal.classList.add('hidden'));
+    document.getElementById('closeSyncModal').addEventListener('click', closeAllModals);
+    document.getElementById('clearLocalBtn').addEventListener('click', clearLocalData);
+    document.getElementById('clearLocalInlineBtn').addEventListener('click', clearLocalData);
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closeAllModals();
+    });
+    [addModal, syncModal].forEach(m => {
+      m.addEventListener('click', (ev) => {
+        if (ev.target === m) closeAllModals();
+      });
+    });
 
     document.getElementById('entryForm').addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const links = [{ label: document.getElementById('fLink1Label').value.trim(), url: document.getElementById('fLink1Url').value.trim() }];
-      const l2Label = document.getElementById('fLink2Label').value.trim();
-      const l2Url = document.getElementById('fLink2Url').value.trim();
-      if (l2Label && l2Url) links.push({ label: l2Label, url: l2Url });
+      const errEl = document.getElementById('formError');
+      errEl.textContent = '';
 
-      const newEntry = {
+      const url1 = safeHttpUrl(document.getElementById('fLink1Url').value);
+      if (!url1) {
+        errEl.textContent = 'Primary URL must start with http:// or https://.';
+        return;
+      }
+      const links = [{ label: document.getElementById('fLink1Label').value.trim() || url1, url: url1 }];
+      const l2Raw = document.getElementById('fLink2Url').value.trim();
+      if (l2Raw) {
+        const url2 = safeHttpUrl(l2Raw);
+        if (!url2) {
+          errEl.textContent = 'Second URL must start with http:// or https://.';
+          return;
+        }
+        links.push({ label: document.getElementById('fLink2Label').value.trim() || url2, url: url2 });
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const candidate = sanitizeEntry({
         id: 'custom-' + Date.now(),
         custom: true,
-        name: document.getElementById('fName').value.trim(),
+        name: document.getElementById('fName').value,
         layer: document.getElementById('fLayer').value,
         epistemic: document.getElementById('fEpistemic').value,
         type: document.getElementById('fType').value,
-        status: document.getElementById('fStatus').value.trim(),
-        summary: document.getElementById('fSummary').value.trim(),
-        bottleneckNote: document.getElementById('fBottleneckNote').value.trim(),
-        links
-      };
-      customEntries.unshift(newEntry);
+        status: document.getElementById('fStatus').value,
+        summary: document.getElementById('fSummary').value,
+        bottleneckNote: document.getElementById('fBottleneckNote').value,
+        links,
+        dateAdded: today,
+        lastVerified: today,
+        lastChanged: today,
+        keyFacts: [],
+        history: [{ date: today, change: 'Added locally by reader', sourceUrl: url1 }]
+      }, true);
 
-      if (document.getElementById('fAddToLog').checked) {
-        customLogs.unshift({
-          date: new Date().toISOString().slice(0, 10),
-          title: `Added: ${newEntry.name}`,
-          layer: LAYER_LABELS[newEntry.layer] || newEntry.layer,
-          impact: newEntry.bottleneckNote || newEntry.summary
-        });
+      if (!candidate) {
+        errEl.textContent = 'Please complete all required fields with valid values.';
+        return;
       }
+
+      customEntries.unshift(candidate);
+      if (document.getElementById('fAddToLog').checked) {
+        const logEntry = sanitizeLog({
+          date: today,
+          runType: 'local',
+          title: `Local addition: ${candidate.name}`,
+          layers: [candidate.layer],
+          changes: [{
+            entryId: candidate.id,
+            changeType: 'added',
+            from: '',
+            to: `${candidate.status} (${candidate.epistemic})`,
+            sourceUrl: url1
+          }],
+          summary: candidate.bottleneckNote || candidate.summary,
+          noChangeLayers: []
+        });
+        if (logEntry) customLogs.unshift(logEntry);
+      }
+
       saveStorage();
       document.getElementById('entryForm').reset();
-      addModal.classList.add('hidden');
-      renderExplorer();
-      renderRoadmap();
-      renderChangelog();
+      closeAllModals();
+      renderAll();
     });
 
     document.getElementById('copyMdBtn').addEventListener('click', () => {
@@ -1480,30 +1533,51 @@
     document.getElementById('importJsonInput').addEventListener('change', (ev) => {
       const file = ev.target.files?.[0];
       if (!file) return;
+      const statusEl = document.getElementById('syncStatus');
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed.customEntries)) customEntries = parsed.customEntries;
-          if (Array.isArray(parsed.customLogs)) customLogs = parsed.customLogs;
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!isPlainObject(parsed)) throw new Error('Expected JSON object');
+          const nextEntries = Array.isArray(parsed.customEntries) ? sanitizeCustomList(parsed.customEntries, sanitizeEntry) : [];
+          const nextLogs = Array.isArray(parsed.customLogs) ? sanitizeCustomList(parsed.customLogs, sanitizeLog) : [];
+          customEntries = nextEntries;
+          customLogs = nextLogs;
           saveStorage();
-          renderExplorer();
-          renderRoadmap();
-          renderChangelog();
+          renderAll();
           updateExportPreview();
-          document.getElementById('syncStatus').textContent = `Imported ${customEntries.length} custom entries & ${customLogs.length} log items ✓`;
+          statusEl.textContent = `Imported ${customEntries.length} valid entries & ${customLogs.length} log items ✓`;
         } catch {
-          document.getElementById('syncStatus').textContent = 'Invalid JSON file.';
+          statusEl.textContent = 'Import failed: invalid JSON format (existing data kept unchanged).';
         }
       };
       reader.readAsText(file);
     });
 
-    loadStorage();
-    renderExplorer();
-    renderPrinciples();
-    renderRoadmap();
-    renderChangelog();
+    async function bootstrap() {
+      loadStorage();
+      try {
+        const [eRes, lRes, rRes] = await Promise.all([
+          fetch('data/entries.json', { cache: 'no-cache' }),
+          fetch('data/log.json', { cache: 'no-cache' }),
+          fetch('data/roadmap.json', { cache: 'no-cache' })
+        ]);
+        if (!eRes.ok || !lRes.ok || !rRes.ok) {
+          throw new Error(`HTTP ${eRes.status}/${lRes.status}/${rRes.status}`);
+        }
+        const [eData, lData, rData] = await Promise.all([eRes.json(), lRes.json(), rRes.json()]);
+        baselineEntries = Array.isArray(eData) ? eData.map(x => sanitizeEntry(x, false)).filter(Boolean) : [];
+        baselineLogs = Array.isArray(lData) ? lData.map(sanitizeLog).filter(Boolean) : [];
+        roadmapPhases = Array.isArray(rData) ? rData.filter(isPlainObject) : [];
+      } catch (err) {
+        const banner = document.getElementById('loadErrorBanner');
+        banner.textContent = `Could not fetch data/*.json (${err.message}). If you opened index.html directly via file://, view it on GitHub Pages or via a local HTTP server (e.g. python -m http.server).`;
+        banner.classList.remove('hidden');
+      }
+      renderAll();
+    }
+
+    bootstrap();
   </script>
 </body>
 </html>

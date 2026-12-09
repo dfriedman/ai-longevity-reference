@@ -1,0 +1,797 @@
+[
+  {
+    "id": "wyss-coray-organ-clocks",
+    "name": "Wyss-Coray Organ Aging Clocks (UK Biobank & Plasma Proteomics)",
+    "layer": "L1",
+    "type": "Model / Paper",
+    "epistemic": "Established",
+    "status": "Peer-reviewed (Nature 2023 · Nat Med 2025)",
+    "summary": "Plasma proteomics mapped organ-specific biological age across 11 major organs: Oh et al. (Nature 2023) found nearly 20% of adults exhibit strongly accelerated aging in at least one organ, and Oh et al. (Nature Medicine 2025, UK Biobank n=44,498) found about one-third had at least one organ with extreme age (aged or youthful), with extremely aged brains carrying ~3.1x higher Alzheimer's risk.",
+    "bottleneckNote": "Strong observational risk stratification across organs; interventional proof that reversing a proteomic organ clock extends human healthspan or lifespan remains open.",
+    "links": [
+      { "label": "Nature 2023 DOI", "url": "https://doi.org/10.1038/s41586-023-06802-1" },
+      { "label": "Nature Med 2025 DOI", "url": "https://doi.org/10.1038/s41591-025-03798-1" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Nearly 20% of adults show strongly accelerated aging in at least one organ",
+        "value": "~20% (>=1 accelerated organ)",
+        "sourceUrl": "https://doi.org/10.1038/s41586-023-06802-1",
+        "sourceType": "primary-paper",
+        "asOf": "2023-12"
+      },
+      {
+        "claim": "UK Biobank plasma proteomics across 11 organs links extreme organ age (~1/3 of cohort) and brain aging (HR ~3.1 for Alzheimer's) to disease and mortality",
+        "value": "n=44,498; 11 organs; brain AD HR ~3.1",
+        "sourceUrl": "https://doi.org/10.1038/s41591-025-03798-1",
+        "sourceType": "primary-paper",
+        "asOf": "2025-07"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://doi.org/10.1038/s41591-025-03798-1" },
+      { "date": "2026-12-09", "change": "Corrected attribution: cited Nature 2023 for the ~20% figure and added Nature Medicine 2025 UK Biobank cohort figures (n=44,498, 11 organs, AD HR ~3.1)", "sourceUrl": "https://doi.org/10.1038/s41586-023-06802-1" }
+    ]
+  },
+  {
+    "id": "arpa-h-prospr",
+    "name": "ARPA-H PROSPR Program",
+    "layer": "L1",
+    "type": "Federal Program / Prize",
+    "epistemic": "Established",
+    "status": "Funded ($144M · 7 teams)",
+    "summary": "ARPA-H federal program allocating up to $144M across 7 performer teams to develop and test short-timescale (1–3 year) clinical trial frameworks and Intrinsic Capacity resilience markers for healthspan interventions.",
+    "bottleneckNote": "Directly targets the clinical feedback-loop bottleneck; whether regulators qualify PROSPR's surrogate endpoints for drug approval remains an open institutional test.",
+    "links": [
+      { "label": "ARPA-H PROSPR", "url": "https://arpa-h.gov/explore-funding/programs/prospr" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "ARPA-H PROSPR (Proactive Solutions for Prolonging Resilience) targets healthspan clinical trials using functional Intrinsic Capacity frameworks",
+        "value": "Up to $144M across 7 teams; 1–3 yr trial horizon",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/programs/prospr",
+        "sourceType": "regulator",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://arpa-h.gov/explore-funding/programs/prospr" },
+      { "date": "2026-12-09", "change": "Updated status badge to factual format ('Funded ($144M · 7 teams)') and aligned epistemic tag to Established for program funding existence fact", "sourceUrl": "https://arpa-h.gov/explore-funding/programs/prospr" }
+    ]
+  },
+  {
+    "id": "biomarkers-consortium",
+    "name": "Biomarkers of Aging Consortium & ComputAgeBench",
+    "layer": "L1",
+    "type": "Dataset / Benchmark",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Active benchmark & consortium",
+    "summary": "Open academic consortium and benchmarking suite (ComputAgeBench) evaluating epigenetic and multi-omic aging clocks for reproducibility, uncertainty quantification, and separation of causal damage from adaptive drift.",
+    "bottleneckNote": "Essential evaluation infrastructure for clock builders, though benchmark tooling itself does not yet yield FDA-qualified clinical surrogate endpoints.",
+    "links": [
+      { "label": "Consortium", "url": "https://www.agingconsortium.org/" },
+      { "label": "ComputAge GitHub", "url": "https://github.com/ComputationalAgingLab/ComputAge" },
+      { "label": "Hugging Face", "url": "https://huggingface.co/datasets/computage/computage_bench" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Biomarkers of Aging Consortium coordinates standardization challenges and clinical validation frameworks for aging biomarkers",
+        "value": "Active consortium",
+        "sourceUrl": "https://www.agingconsortium.org/",
+        "sourceType": "secondary",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "ComputAgeBench provides open-source datasets and tooling for full-stack aging clock benchmarking",
+        "value": "Open-source GitHub & Hugging Face benchmark",
+        "sourceUrl": "https://github.com/ComputationalAgingLab/ComputAge",
+        "sourceType": "secondary",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.agingconsortium.org/" },
+      { "date": "2026-12-09", "change": "Demoted epistemic tag from Established to Engineering Extrapolation per rubric (benchmark tooling does not satisfy biological Established criteria)", "sourceUrl": "https://github.com/ComputationalAgingLab/ComputAge" }
+    ]
+  },
+  {
+    "id": "xprize-healthspan",
+    "name": "XPRIZE Healthspan",
+    "layer": "L1",
+    "type": "Federal Program / Prize",
+    "epistemic": "Open Unknown",
+    "status": "Active competition ($101M · 20 finalists)",
+    "summary": "Global $101M competition (2023–2030) with 20 finalist teams testing therapeutics aiming to restore muscle, cognitive, and immune function by a minimum of 10 years (goal: 20 years) in adults aged 50–80.",
+    "bottleneckNote": "Forces interventions beyond molecular clocks into hard human functional outcomes; whether any finalist achieves >=10-year multi-system restoration remains unproven.",
+    "links": [
+      { "label": "XPRIZE Competition Page", "url": "https://www.xprize.org/competitions/healthspan" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Prize purse of $101M (2023–2030) with 20 finalist teams targeting >=10-year (goal 20-year) restoration of muscle, cognitive, and immune function in persons aged 50–80",
+        "value": "$101M; 20 finalists; ages 50–80 (note: Aug 2026 finalist coverage cited 50–90; prize page specifies 50–80)",
+        "sourceUrl": "https://www.xprize.org/competitions/healthspan",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.xprize.org/competitions/healthspan" },
+      { "date": "2026-12-09", "change": "Standardized age range to 50–80 per official XPRIZE competition page and noted 50–90 discrepancy in keyFacts", "sourceUrl": "https://www.xprize.org/competitions/healthspan" }
+    ]
+  },
+  {
+    "id": "tahoe-100m",
+    "name": "Tahoe-100M & Arc Virtual Cell Atlas",
+    "layer": "L2",
+    "type": "Dataset / Benchmark",
+    "epistemic": "Established",
+    "status": "Published (Cell 2026 · open dataset)",
+    "summary": "Open-sourced single-cell perturbation atlas spanning 100 million cells across 379 distinct drugs (~1,100 drug–dose conditions) in 50 cancer cell lines, hosted alongside scBaseCount in the Arc Virtual Cell Atlas.",
+    "bottleneckNote": "Major scale milestone for causal cellular data, but derived from immortalized cancer cell lines—large perturbational atlases of primary aged human tissues and organoids remain missing.",
+    "links": [
+      { "label": "Cell 2026 DOI", "url": "https://doi.org/10.1016/j.cell.2026.08.035" },
+      { "label": "bioRxiv 2025", "url": "https://doi.org/10.1101/2025.02.20.639398" },
+      { "label": "scBaseCount bioRxiv", "url": "https://doi.org/10.1101/2025.02.27.640494" },
+      { "label": "Atlas GitHub", "url": "https://github.com/ArcInstitute/arc-virtual-cell-atlas" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Tahoe-100M maps 100 million single cells across 379 distinct drugs (~1,100 drug–dose conditions) and 50 cancer cell lines",
+        "value": "100M cells; 379 drugs (~1,100 drug–dose conditions); 50 cancer lines",
+        "sourceUrl": "https://doi.org/10.1101/2025.02.20.639398",
+        "sourceType": "preprint",
+        "asOf": "2025-02"
+      },
+      {
+        "claim": "Peer-reviewed Cell publication: 'Tahoe-100M: Mapping drug-induced molecular phenotypes at single-cell resolution'",
+        "value": "Cell (2026)",
+        "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.035",
+        "sourceType": "primary-paper",
+        "asOf": "2026-08"
+      },
+      {
+        "claim": "scBaseCount AI-curated single-cell repository integrated in Arc Virtual Cell Atlas",
+        "value": "Open GitHub + bioRxiv preprint",
+        "sourceUrl": "https://doi.org/10.1101/2025.02.27.640494",
+        "sourceType": "preprint",
+        "asOf": "2025-02"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.035" },
+      { "date": "2026-12-09", "change": "Corrected drug count from '>1,200 drugs' to '379 drugs (~1,100 drug–dose conditions)' and verified Cell 2026 DOI title via Crossref", "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.035" }
+    ]
+  },
+  {
+    "id": "lila-sciences",
+    "name": "Lila Sciences (Autonomous Labs & Lila Iris)",
+    "layer": "L2",
+    "type": "Self-Driving Lab / Delivery",
+    "epistemic": "Engineering Extrapolation",
+    "status": "~$550M raised",
+    "summary": "Flagship Pioneering spinout combining AI models (Lila Iris) with automated robotic laboratories across materials and life sciences (~$550M raised). In Dec 2026, Amazon partnered with Lila on Amazon's up-to-$100M Discovery Labs program for industrial materials (coolants, fuels, packaging).",
+    "bottleneckNote": "Demonstrates commercial deployment of robotic self-driving lab infrastructure, but the Dec 2026 Amazon partnership is materials-focused and does not yet validate autonomous wet labs on aged human biology.",
+    "links": [
+      { "label": "Lila Sciences", "url": "https://www.lila.ai/" },
+      { "label": "Amazon Deal Roundup", "url": "https://www.lila.ai/news/media-coverage-roundup-for-amazon-discovery-labs" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Flagship Pioneering spinout building autonomous robotic labs and AI reasoning platform (Lila Iris)",
+        "value": "~$550M raised",
+        "sourceUrl": "https://www.lila.ai/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Amazon Discovery Labs partnership (announced Dec 1, 2026) commits up to $100M of Amazon's program toward materials discovery (coolants, lower-emission fuels, recyclable packaging)",
+        "value": "Up to $100M Amazon materials program (Dec 2026)",
+        "sourceUrl": "https://www.lila.ai/news/media-coverage-roundup-for-amazon-discovery-labs",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.lila.ai/" },
+      { "date": "2026-12-09", "change": "Corrected status to '~$550M raised' (removed '+ $100M AWS' and evaluative 'Scaling') and clarified Amazon Discovery Labs is a materials-science partnership rather than longevity biology evidence", "sourceUrl": "https://www.lila.ai/news/media-coverage-roundup-for-amazon-discovery-labs" }
+    ]
+  },
+  {
+    "id": "futurehouse",
+    "name": "FutureHouse (Robin Multi-Agent System)",
+    "layer": "L2",
+    "type": "Self-Driving Lab / Delivery",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Published (Nature May 2026 · preclinical)",
+    "summary": "Robin is FutureHouse's multi-agent discovery system coordinating specialized agents (Crow, Falcon, Owl for literature; Phoenix for synthesis; Finch for data analysis). Published in Nature (May 2026), Robin proposed circadian modulator KL001 for dry AMD, with human scientists performing the wet-lab validation in primary human RPE cells.",
+    "bottleneckNote": "Peer-reviewed demonstration of AI-driven hypothesis and experimental strategy generation on an age-related eye disease, but wet-lab execution remained human-run and efficacy is strictly in vitro.",
+    "links": [
+      { "label": "FutureHouse Robin Post", "url": "https://www.futurehouse.org/research/demonstrating-end-to-end-scientific-discovery-with-robin-a-multi-agent-system" },
+      { "label": "Robin GitHub", "url": "https://github.com/Future-House/robin" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Robin multi-agent system (orchestrating Crow, Falcon, Owl, Phoenix, and Finch) proposed circadian drug KL001 for dry AMD, validated in primary human RPE cells with human-run wet-lab experiments; published in Nature",
+        "value": "Nature (May 19, 2026); in vitro human RPE cells",
+        "sourceUrl": "https://www.futurehouse.org/research/demonstrating-end-to-end-scientific-discovery-with-robin-a-multi-agent-system",
+        "sourceType": "company",
+        "asOf": "2026-05"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.futurehouse.org/" },
+      { "date": "2026-12-09", "change": "Corrected architecture wording (Robin is the multi-agent system orchestrating Crow/Falcon/Owl/Phoenix/Finch), noted human wet-lab execution, and linked official May 2026 Nature update", "sourceUrl": "https://www.futurehouse.org/research/demonstrating-end-to-end-scientific-discovery-with-robin-a-multi-agent-system" }
+    ]
+  },
+  {
+    "id": "virtual-cell-challenge",
+    "name": "Arc Virtual Cell Challenge (2025–2026)",
+    "layer": "L3",
+    "type": "Dataset / Benchmark",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Annual benchmark (Cell 2026)",
+    "summary": "Annual Arc Institute benchmark for cellular perturbation models. The 2026 edition tested zero-shot CRISPRi knockdown prediction across unseen human cell contexts, with official winners BioInsight AI Lab (CellularAI), FlowState, and X-Team (Xaira Therapeutics).",
+    "bottleneckNote": "Measures single-cell transcriptional generalization across unseen lines, but remains far from predicting multi-organ physiological dynamics or long-term safety.",
+    "links": [
+      { "label": "Official Site", "url": "https://virtualcellchallenge.org/" },
+      { "label": "Cell 2026 DOI", "url": "https://doi.org/10.1016/j.cell.2026.08.004" },
+      { "label": "GitHub", "url": "https://github.com/ArcInstitute/arc-virtual-cell-atlas/tree/main/virtual-cell-challenge" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "2026 Virtual Cell Challenge official winners listed on virtualcellchallenge.org: BioInsight AI Lab (CellularAI algorithm), FlowState, and X-Team (Xaira Therapeutics)",
+        "value": "3 official 2026 winning teams confirmed on official portal",
+        "sourceUrl": "https://virtualcellchallenge.org/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Peer-reviewed Cell article: 'Virtual Cell Challenge 2026: Benchmarking zero-shot generalization across cellular contexts'",
+        "value": "Cell (2026)",
+        "sourceUrl": "https://doi.org/10.1016/j.cell.2026.08.004",
+        "sourceType": "primary-paper",
+        "asOf": "2026-08"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://virtualcellchallenge.org/" },
+      { "date": "2026-12-09", "change": "Verified Cell 2026 DOI title via Crossref and confirmed all three 2026 winning teams directly on virtualcellchallenge.org", "sourceUrl": "https://virtualcellchallenge.org/" }
+    ]
+  },
+  {
+    "id": "cz-benchmarks",
+    "name": "Chan Zuckerberg Initiative cz-benchmarks",
+    "layer": "L3",
+    "type": "Dataset / Benchmark",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Open-source benchmark suite",
+    "summary": "Open-source evaluation framework from CZI standardizing single-cell foundation model benchmarks across clustering, cell-type classification, cross-species integration, and perturbation prediction.",
+    "bottleneckNote": "Prevents cherry-picked model comparisons across labs, though benchmark infrastructure is a prerequisite rather than a biological breakthrough.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/chanzuckerberg/cz-benchmarks" },
+      { "label": "Docs", "url": "https://chanzuckerberg.github.io/cz-benchmarks/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Open-source package for standardized evaluation and comparison of machine learning models for cellular biology",
+        "value": "cz-benchmarks (active open-source release)",
+        "sourceUrl": "https://github.com/chanzuckerberg/cz-benchmarks",
+        "sourceType": "secondary",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://github.com/chanzuckerberg/cz-benchmarks" },
+      { "date": "2026-12-09", "change": "Demoted epistemic tag from Established to Engineering Extrapolation per rubric (benchmark tooling)", "sourceUrl": "https://github.com/chanzuckerberg/cz-benchmarks" }
+    ]
+  },
+  {
+    "id": "evo-2",
+    "name": "Evo 2 Genomic Foundation Model",
+    "layer": "L3",
+    "type": "Model / Paper",
+    "epistemic": "Established",
+    "status": "Published (Nature 2026 · open weights)",
+    "summary": "Arc Institute genomic foundation model published in Nature (2026) modeling DNA, RNA, and protein sequences across all domains of life for mutation-effect prediction and sequence design.",
+    "bottleneckNote": "Strong sequence-level prior, but translating sequence modeling into safe multi-organ aging interventions requires pairing with biophysical and physiological models.",
+    "links": [
+      { "label": "Nature 2026 DOI", "url": "https://doi.org/10.1038/s41586-026-10176-5" },
+      { "label": "GitHub", "url": "https://github.com/ArcInstitute/evo2" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Peer-reviewed Nature publication: 'Genome modelling and design across all domains of life with Evo 2'",
+        "value": "Nature (2026); open-source repo",
+        "sourceUrl": "https://doi.org/10.1038/s41586-026-10176-5",
+        "sourceType": "primary-paper",
+        "asOf": "2026-03"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://doi.org/10.1038/s41586-026-10176-5" },
+      { "date": "2026-12-09", "change": "Verified Nature 2026 DOI title via Crossref and added structured keyFacts", "sourceUrl": "https://doi.org/10.1038/s41586-026-10176-5" }
+    ]
+  },
+  {
+    "id": "boltz-2",
+    "name": "Boltz-2 (Structure & Binding Affinity)",
+    "layer": "L3",
+    "type": "Model / Paper",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Preprint (bioRxiv Jun 2025 · open source)",
+    "summary": "Open-source biomolecular foundation model (preprint, June 2025) jointly predicting 3D complex structures and small-molecule binding affinity roughly 1,000x faster than physics-based Free-Energy Perturbation (FEP).",
+    "bottleneckNote": "Compresses local ligand design cycles dramatically, but does not identify which systemic aging pathways safely extend human healthspan.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/jwohlwend/boltz" },
+      { "label": "bioRxiv Preprint", "url": "https://doi.org/10.1101/2025.06.14.659707" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "bioRxiv preprint: 'Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction' reporting ~1,000x speedup over FEP",
+        "value": "Preprint (Jun 2025); ~1,000x faster than FEP",
+        "sourceUrl": "https://doi.org/10.1101/2025.06.14.659707",
+        "sourceType": "preprint",
+        "asOf": "2025-06"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://doi.org/10.1101/2025.06.14.659707" },
+      { "date": "2026-12-09", "change": "Labeled explicitly as preprint and re-tagged Engineering Extrapolation per §3/§5 rubric", "sourceUrl": "https://doi.org/10.1101/2025.06.14.659707" }
+    ]
+  },
+  {
+    "id": "isomorphic-labs",
+    "name": "Isomorphic Labs",
+    "layer": "L3",
+    "type": "Clinical / Biotech",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Commercial platform (preclinical)",
+    "summary": "Alphabet / Google DeepMind spin-off building proprietary AI drug-discovery models descended from AlphaFold 3 for biomolecular interaction modeling and partnered pharmaceutical pipelines.",
+    "bottleneckNote": "Represents frontier molecular design capability, but clinical proof that AI-designed drugs improve late-stage human success rates remains pending.",
+    "links": [
+      { "label": "Isomorphic Labs", "url": "https://www.isomorphiclabs.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Commercial AI drug-discovery platform applying biomolecular foundation models to therapeutic discovery",
+        "value": "Commercial platform",
+        "sourceUrl": "https://www.isomorphiclabs.com/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.isomorphiclabs.com/" },
+      { "date": "2026-12-09", "change": "Clarified factual status badge ('Commercial platform (preclinical)')", "sourceUrl": "https://www.isomorphiclabs.com/" }
+    ]
+  },
+  {
+    "id": "gpt-4b-micro",
+    "name": "OpenAI + Retro Biosciences (GPT-4b micro)",
+    "layer": "L4",
+    "type": "Model / Paper",
+    "epistemic": "Engineering Extrapolation",
+    "status": "In vitro (Aug 2025)",
+    "summary": "Specialized protein-engineering derivative of GPT-4o that redesigned Yamanaka factors SOX2 and KLF4, achieving a >50x increase in expressing stem cell reprogramming markers and reduced DNA-damage markers in vitro (Aug 2025).",
+    "bottleneckNote": "Demonstrates AI exploring distant sequence space beyond manual mutagenesis, but results are strictly in vitro—in vivo delivery, durability, and tumor safety remain open.",
+    "links": [
+      { "label": "OpenAI Publication", "url": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/" },
+      { "label": "Retro Science", "url": "https://www.retro.bio/science" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "OpenAI and Retro Biosciences engineered SOX2 and KLF4 variants achieving a >50x increase in expressing stem cell reprogramming markers in vitro, plus enhanced DNA damage repair",
+        "value": ">50x reprogramming-marker expression (in vitro, Aug 22, 2025)",
+        "sourceUrl": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/",
+        "sourceType": "company",
+        "asOf": "2025-08"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/" },
+      { "date": "2026-12-09", "change": "Fixed 404 OpenAI URL to canonical slug, replaced '50x more potent' with '>50x increase in expressing stem cell reprogramming markers', and removed evaluative 'Validated' from status", "sourceUrl": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/" }
+    ]
+  },
+  {
+    "id": "life-bio-er100",
+    "name": "Life Biosciences ER-100 (Partial Reprogramming, Optic Neuropathy)",
+    "layer": "L4",
+    "type": "Clinical / Biotech",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Phase 1 · interim n=3",
+    "summary": "First-in-human Phase 1 trial (NCT07290244, est. n=18) of intravitreal AAV-delivered inducible OSK (with oral doxycycline) in optic neuropathies. Oct 8, 2026 interim readout reported Dose Level 1 was well-tolerated through Day 56 in n=3 OAG participants, with preliminary visual field improvement signals in 2 of 3 and DSMB clearance to Dose Level 2.",
+    "bottleneckNote": "First human tolerability signal for partial epigenetic reprogramming, but sample size is n=3, localized to the eye, and short-term (Day 56)—long-term tumor risk and systemic efficacy remain unproven.",
+    "links": [
+      { "label": "ClinicalTrials.gov NCT07290244", "url": "https://clinicaltrials.gov/study/NCT07290244" },
+      { "label": "Oct 2026 Interim PR", "url": "https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "ClinicalTrials.gov registry lists NCT07290244 as Phase 1, RECRUITING, sponsored by Life Biosciences Inc., estimated enrollment 18",
+        "value": "Phase 1; Recruiting; est. n=18",
+        "sourceUrl": "https://clinicaltrials.gov/study/NCT07290244",
+        "sourceType": "registry",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Interim Dose Level 1 (2x10^11 vg) readout: well-tolerated through Day 56 in n=3 OAG participants; preliminary visual field improvements in 2 of 3; DSMB recommended Dose Level 2 escalation",
+        "value": "n=3 OAG; Day 56; 2/3 visual field signal (Oct 8, 2026)",
+        "sourceUrl": "https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/",
+        "sourceType": "company",
+        "asOf": "2026-10"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://clinicaltrials.gov/study/NCT07290244" },
+      { "date": "2026-12-09", "change": "Aligned phase to registry ('Phase 1 · interim n=3'), stated exact n=3 and Day 56 readout from Oct 8, 2026 press release, and tagged Engineering Extrapolation", "sourceUrl": "https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/" }
+    ]
+  },
+  {
+    "id": "newlimit",
+    "name": "NewLimit (Transient mRNA/LNP Reprogramming)",
+    "layer": "L4",
+    "type": "Clinical / Biotech",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Preclinical · ~$650M+ raised",
+    "summary": "Develops transient mRNA transcription-factor cocktails delivered via LNPs to restore youthful function in aged human liver hepatocytes, expanding into immune and vascular cells (~$650M+ disclosed funding, including a $435M Series C in June 2026).",
+    "bottleneckNote": "Transient mRNA avoids permanent viral integration, but human clinical safety and extrahepatic systemic LNP delivery beyond the liver remain unproven.",
+    "links": [
+      { "label": "NewLimit", "url": "https://www.newlimit.com/" },
+      { "label": "Research Blog", "url": "https://blog.newlimit.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Epigenetic reprogramming platform using transient transcription-factor mRNA payloads in aged human cells",
+        "value": "Preclinical",
+        "sourceUrl": "https://www.newlimit.com/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Disclosed funding rounds sum to ~$650M+ (secondary trackers ~ $682M), anchored by a $435M Series C in June 2026",
+        "value": "~$650M+ raised; $435M Series C (Jun 2026)",
+        "sourceUrl": "https://blog.newlimit.com/",
+        "sourceType": "secondary",
+        "asOf": "2026-06"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.newlimit.com/" },
+      { "date": "2026-12-09", "change": "Corrected total funding from '>$750M' to '~$650M+ raised; $435M Series C (Jun 2026)'", "sourceUrl": "https://blog.newlimit.com/" }
+    ]
+  },
+  {
+    "id": "retro-biosciences",
+    "name": "Retro Biosciences (RTR242 & Multi-Track Pipeline)",
+    "layer": "L4",
+    "type": "Clinical / Biotech",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Phase 1 (RTR242) · $1.8B pre-money",
+    "summary": "Longevity biotech advancing oral autophagy therapeutic RTR242 in Phase 1 clinical testing alongside cell therapy, tissue reprogramming, and AI protein engineering programs. Announced initial close of a May 2026 financing round at a $1.8B pre-money valuation (led by 4P Capital).",
+    "bottleneckNote": "Tests whether small-molecule autophagy restoration translates safely in humans; Phase 1 safety/efficacy readouts are not yet published.",
+    "links": [
+      { "label": "May 2026 Fundraise Post", "url": "https://www.retro.bio/blog/fundraise-2026" },
+      { "label": "Retro Science", "url": "https://www.retro.bio/science" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Initial close of May 22, 2026 financing round at $1.8B pre-money valuation (led by 4P Capital); oral autophagy candidate RTR242 in Phase 1 clinical trial",
+        "value": "$1.8B pre-money valuation (May 2026); RTR242 Phase 1",
+        "sourceUrl": "https://www.retro.bio/blog/fundraise-2026",
+        "sourceType": "company",
+        "asOf": "2026-05"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.retro.bio/" },
+      { "date": "2026-12-09", "change": "Cited primary May 22, 2026 blog post confirming $1.8B pre-money valuation (not raise size) and RTR242 Phase 1 status", "sourceUrl": "https://www.retro.bio/blog/fundraise-2026" }
+    ]
+  },
+  {
+    "id": "altos-labs",
+    "name": "Altos Labs",
+    "layer": "L4",
+    "type": "Clinical / Biotech",
+    "epistemic": "Open Unknown",
+    "status": "Preclinical ($3B launch funding)",
+    "summary": "Cellular rejuvenation research institute launched with $3B in funding, investigating partial reprogramming, cellular resilience, and senescence biology without publicly registered human clinical trials as of Dec 2026.",
+    "bottleneckNote": "Major basic-science investment into reprogramming mechanisms, but clinical translation timelines and human therapeutic candidates remain undisclosed.",
+    "links": [
+      { "label": "Altos Labs", "url": "https://www.altoslabs.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Research institutes focused on cellular rejuvenation programming; no public human clinical trials registered as of Dec 2026",
+        "value": "$3B launch funding; preclinical",
+        "sourceUrl": "https://www.altoslabs.com/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.altoslabs.com/" },
+      { "date": "2026-12-09", "change": "Clarified factual status badge ('Preclinical ($3B launch funding)')", "sourceUrl": "https://www.altoslabs.com/" }
+    ]
+  },
+  {
+    "id": "ai-aav-delivery",
+    "name": "Engineered CNS AAV Capsids (Dyno & Apertura)",
+    "layer": "L4",
+    "type": "Self-Driving Lab / Delivery",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Preclinical / partnered",
+    "summary": "Next-generation viral vector delivery: Dyno Therapeutics applies machine learning to design AAV capsids with improved tissue tropism, while Apertura Gene Therapy engineered TfR1 CapX to bind human Transferrin Receptor 1 (hTfR1) for broad blood-brain barrier transport.",
+    "bottleneckNote": "Addresses CNS tropism and IV blood-brain barrier entry preclinically, but human clinical confirmation and single-dose AAV immunogenicity (limiting re-dosing) remain open.",
+    "links": [
+      { "label": "Dyno Therapeutics", "url": "https://www.dynotx.com/" },
+      { "label": "Apertura Gene Therapy", "url": "https://aperturagtx.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Dyno Therapeutics uses AI/ML-guided engineering for tissue-targeted AAV capsids",
+        "value": "Preclinical / partnered (ML-guided AAV)",
+        "sourceUrl": "https://www.dynotx.com/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Apertura Gene Therapy engineered TfR1 CapX targeting human Transferrin Receptor 1 (hTfR1) to facilitate blood-brain barrier transport",
+        "value": "TfR1 CapX (hTfR1 BBB transport; not described as ML-designed)",
+        "sourceUrl": "https://aperturagtx.com/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.dynotx.com/" },
+      { "date": "2026-12-09", "change": "Removed unsupported 'evading neutralizing antibodies' claim and credited ML design specifically to Dyno rather than Apertura's TfR1 CapX", "sourceUrl": "https://www.dynotx.com/" }
+    ]
+  },
+  {
+    "id": "loyal-fda",
+    "name": "Loyal (LOY-002 Canine Longevity)",
+    "layer": "L5",
+    "type": "Clinical / Biotech",
+    "epistemic": "Established",
+    "status": "FDA CVM RXE + TAS accepted",
+    "summary": "Veterinary longevity biotech whose senior-dog metabolic drug LOY-002 received FDA Center for Veterinary Medicine acceptance of both its Reasonable Expectation of Effectiveness (RXE) and Target Animal Safety (TAS, Jan 2026) sections toward conditional approval, alongside its STAY clinical study.",
+    "bottleneckNote": "Concrete regulatory precedent showing FDA CVM can evaluate lifespan-extension endpoints; human FDA CDER pathways remain separate and unresolved.",
+    "links": [
+      { "label": "Loyal", "url": "https://loyal.com/" },
+      { "label": "LOY-002 TAS Post (Jan 2026)", "url": "https://loyal.com/posts/loy-002-tas" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "FDA Center for Veterinary Medicine accepted the Target Animal Safety (TAS) section of Loyal's Expanded Conditional Approval application for LOY-002 (Jan 13, 2026), following prior RXE acceptance",
+        "value": "FDA CVM RXE + TAS accepted (Jan 2026)",
+        "sourceUrl": "https://loyal.com/posts/loy-002-tas",
+        "sourceType": "company",
+        "asOf": "2026-01"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://loyal.com/" },
+      { "date": "2026-12-09", "change": "Added direct Jan 13, 2026 Loyal TAS announcement link and structured keyFacts", "sourceUrl": "https://loyal.com/posts/loy-002-tas" }
+    ]
+  },
+  {
+    "id": "afar-tame",
+    "name": "AFAR TAME Trial Blueprint",
+    "layer": "L5",
+    "type": "Federal Program / Prize",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Proposed trial blueprint",
+    "summary": "Proposed landmark clinical trial framework (Targeting Aging with Metformin) designed to test whether metformin delays a composite multi-morbidity endpoint across multiple age-related chronic diseases.",
+    "bottleneckNote": "Remains the foundational conceptual template for regulatory multi-morbidity endpoints in humans, though still reliant on dedicated funding and execution.",
+    "links": [
+      { "label": "AFAR TAME Page", "url": "https://www.afar.org/tame-trial" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "TAME (Targeting Aging with Metformin) proposes a composite multi-morbidity clinical endpoint to evaluate systemic aging interventions",
+        "value": "Proposed clinical blueprint",
+        "sourceUrl": "https://www.afar.org/tame-trial",
+        "sourceType": "secondary",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://www.afar.org/tame-trial" },
+      { "date": "2026-12-09", "change": "Standardized factual status badge ('Proposed trial blueprint')", "sourceUrl": "https://www.afar.org/tame-trial" }
+    ]
+  },
+  {
+    "id": "united-therapeutics-xeno",
+    "name": "United Therapeutics (EXPAND & EXTEND Xenokidney Trials)",
+    "layer": "Radical",
+    "type": "Radical Replacement",
+    "epistemic": "Established",
+    "status": "Phase 1/2/3 clinical trials",
+    "summary": "Conducting formal FDA-cleared human clinical trials of gene-edited porcine kidneys: EXPAND (10-gene-edited UKidney, Phase 1/2/3) and EXTEND (thymus-conditioned UThymoKidney, which dosed its first trial patient in Nov 2026).",
+    "bottleneckNote": "Confirms xenotransplantation has entered formal clinical evaluation; long-term graft survival without heavy chronic immunosuppression remains the core hurdle.",
+    "links": [
+      { "label": "United Therapeutics Pipeline", "url": "https://pipeline.unither.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "FDA-cleared clinical xenokidney programs EXPAND (UKidney, Phase 1/2/3) and EXTEND (UThymoKidney, first trial transplant Nov 2026)",
+        "value": "Phase 1/2/3 clinical trials (EXTEND first patient Nov 2026)",
+        "sourceUrl": "https://pipeline.unither.com/",
+        "sourceType": "company",
+        "asOf": "2026-11"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://pipeline.unither.com/" },
+      { "date": "2026-12-09", "change": "Clarified Phase 1/2/3 status and Nov 2026 EXTEND first clinical transplant; removed redirecting root URL", "sourceUrl": "https://pipeline.unither.com/" }
+    ]
+  },
+  {
+    "id": "egenesis-xeno",
+    "name": "eGenesis (EGEN-2784 Gene-Edited Porcine Kidneys)",
+    "layer": "Radical",
+    "type": "Radical Replacement",
+    "epistemic": "Established",
+    "status": "IND cleared (Phase 1/2/3) · expanded access",
+    "summary": "Received FDA IND clearance (Sep 8, 2025) for a Phase 1/2/3 clinical study of genetically engineered porcine kidney EGEN-2784 in dialysis-dependent ESKD patients (age 50+, 24-week primary endpoint), building on ongoing expanded-access living human transplant outcomes.",
+    "bottleneckNote": "Establishes regulatory clearance for pivotal-track xeno-organ testing; durable multi-year survival and reduced immunosuppression remain to be demonstrated in the trial.",
+    "links": [
+      { "label": "eGenesis IND PR (Sep 2025)", "url": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-ind-clearance-for-egen-2784-in-kidney-transplant-and-landmark-patient-updates-in-ongoing-expanded-access-study" },
+      { "label": "eGenesis", "url": "https://egenesisbio.com/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "FDA cleared IND (Sep 8, 2025) for Phase 1/2/3 clinical trial evaluating EGEN-2784 porcine kidney at 24 weeks post-transplant in ESKD patients aged 50+",
+        "value": "IND cleared Sep 2025; Phase 1/2/3 (24-wk endpoint)",
+        "sourceUrl": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-ind-clearance-for-egen-2784-in-kidney-transplant-and-landmark-patient-updates-in-ongoing-expanded-access-study",
+        "sourceType": "company",
+        "asOf": "2025-09"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://egenesisbio.com/" },
+      { "date": "2026-12-09", "change": "Added direct Sep 8, 2025 FDA IND clearance press release and factual status badge", "sourceUrl": "https://egenesisbio.com/news-media/press-releases/egenesis-announces-ind-clearance-for-egen-2784-in-kidney-transplant-and-landmark-patient-updates-in-ongoing-expanded-access-study" }
+    ]
+  },
+  {
+    "id": "cellbricks-bioprint",
+    "name": "Cellbricks Therapeutics (CBX-101 Soft-Tissue Implants)",
+    "layer": "Radical",
+    "type": "Radical Replacement",
+    "epistemic": "Engineering Extrapolation",
+    "status": "Preclinical (large-animal PR; FIH planned 2028)",
+    "summary": "Biofabricates living soft-tissue implants (lead program CBX-101). On Dec 9, 2026, the company announced ~€7M in new equity/ERDF grants (~€25M total funding) and reported preclinical results showing biofabricated tissue connecting to host blood supply in a large-animal model, with first-in-human trials planned for 2028 (prior peer-reviewed/published in vivo results were in mice).",
+    "bottleneckNote": "Company-reported vascular connection in soft tissue is encouraging but not yet peer-reviewed; dense, capillary-rich solid organs (heart, liver, kidney) remain unsolved.",
+    "links": [
+      { "label": "Dec 9, 2026 PR (~€25M)", "url": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/" },
+      { "label": "Mar 25, 2026 PR (€10M)", "url": "https://cellbricks-therapeutics.com/cellbricks-therapeutics-raises-e10-million-new-capital-to-move-living-tissue-implants-toward-the-clinic/" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "Company press release (Dec 9, 2026) reports ~€7M additional funding (~€25M total), lead soft-tissue implant CBX-101 connecting to host blood supply in a large-animal model, and FIH clinical trials planned for 2028",
+        "value": "~€25M total funding; CBX-101 large-animal PR; FIH planned 2028",
+        "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/",
+        "sourceType": "company",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "Prior March 25, 2026 financing (€7M seed + >€3M non-dilutive under negotiation) funded preclinical validation of vascularized adipose constructs",
+        "value": "€10M announced Mar 25, 2026",
+        "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-therapeutics-raises-e10-million-new-capital-to-move-living-tissue-implants-toward-the-clinic/",
+        "sourceType": "company",
+        "asOf": "2026-03"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://cellbricks-therapeutics.com/" },
+      { "date": "2026-12-09", "change": "Removed evaluative 'Validated', removed unsourced 'autologous'/'full core' wording, harmonized epistemic tag to Engineering Extrapolation across HTML and primer, and cited Dec 9, 2026 primary company release (~€25M total, CBX-101 large-animal PR, FIH planned 2028)", "sourceUrl": "https://cellbricks-therapeutics.com/cellbricks-reaches-e25-million-in-total-funding-to-advance-living-human-tissue-implants-toward-the-clinic/" }
+    ]
+  },
+  {
+    "id": "arpa-h-front-brains",
+    "name": "ARPA-H FRONT & BRAINS (Brain Tissue Replacement)",
+    "layer": "Radical",
+    "type": "Federal Program / Prize",
+    "epistemic": "Open Unknown",
+    "status": "FRONT active · BRAINS exploratory (no awards yet)",
+    "summary": "ARPA-H neural tissue replacement efforts: FRONT (Functional Repair of Neocortical Tissue) funds development of graftable lab-grown neocortical tissue, while BRAINS is an exploratory topic (submissions under review, no awards yet as of Dec 2026) targeting deeper brain structures.",
+    "bottleneckNote": "Tests progressive tissue replacement as an escape hatch for structural brain aging; functional synaptic wiring and continuity of cognition/identity in primates and humans remain open fundamental unknowns.",
+    "links": [
+      { "label": "ARPA-H FRONT", "url": "https://arpa-h.gov/explore-funding/programs/front" },
+      { "label": "ARPA-H BRAINS", "url": "https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains" }
+    ],
+    "keyFacts": [
+      {
+        "claim": "FRONT program aims to restore function after permanent neocortical brain damage using engineered tissue grafts",
+        "value": "Active ARPA-H program",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/programs/front",
+        "sourceType": "regulator",
+        "asOf": "2026-12"
+      },
+      {
+        "claim": "BRAINS Exploratory Topic solicitation status: 'Submissions Under Review ... Awards will be announced after negotiations are complete'",
+        "value": "Exploratory topic (no awards yet, Dec 2026)",
+        "sourceUrl": "https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains",
+        "sourceType": "regulator",
+        "asOf": "2026-12"
+      }
+    ],
+    "dateAdded": "2026-12-08",
+    "lastVerified": "2026-12-09",
+    "lastChanged": "2026-12-09",
+    "history": [
+      { "date": "2026-12-08", "change": "Added to baseline registry", "sourceUrl": "https://arpa-h.gov/explore-funding/programs/front" },
+      { "date": "2026-12-09", "change": "Corrected BRAINS status to 'Exploratory topic (no awards yet)' verified directly from arpa-h.gov solicitation status", "sourceUrl": "https://arpa-h.gov/explore-funding/initiatives-and-sprints/brains" }
+    ]
+  }
+]

@@ -1,2 +1,3 @@
-# Local-only duplicate kept for local bookmarks; public site serves index.html
-ai_longevity_reference.html
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

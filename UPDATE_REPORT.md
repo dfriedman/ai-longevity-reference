@@ -32,8 +32,8 @@ None added in Phase A (all 24 baseline entries preserved and upgraded to §2.2 s
 ## Verification results
 - **Items checked:** 24 entries, 2 log records, 3 roadmap phases (`python verify_phase_a.py` passed `SCHEMA_OK`, local HTTP serving returned `200` on `/`, `/data/*.json`, `/og-image.png`, and `/ai_longevity_first_principles_primer.md`).
 - **Links checked:** 48 unique URLs in `data/entries.json` and `data/log.json` · **Passed:** 46 (43 direct HTTP 200 + 3 bioRxiv DOIs verified HTTP 200 via Crossref API where bioRxiv WAF returned 403 to scripted clients) · **Link failures (automated client):** 2:
-  - `https://aperturagtx.com/` — `Remote end closed connection without response` (automated client WAF/TLS drop; domain verified live via search grounding).
-  - `https://www.afar.org/tame-trial` — `Remote end closed connection without response` (automated client WAF/TLS drop; canonical AFAR TAME URL).
+  - `https://aperturagtx.com/` — WAF/bot drop to scripted HTTP client; **confirmed loading normally in browser by owner (2026-12-09)**.
+  - `https://www.afar.org/tame-trial` — WAF/bot drop to scripted HTTP client; **confirmed loading normally in browser by owner (2026-12-09)**.
 - **Failure-mode checks (§6.1):**
   - *Status inflation:* Fixed Cellbricks (`Validated` removed, preclinical PR clearly distinguished from published mouse data), ER-100 (`Phase 1 · interim n=3` aligned to ClinicalTrials.gov registry), BRAINS (`Exploratory topic (no awards yet)`), Lila (`Scaling` removed), GPT-4b micro (`Validated` removed).
   - *Misattributed statistics:* Split Wyss-Coray ~20% figure (*Nature* 2023) from UK Biobank `n=44,498` / AD HR ~3.1 (*Nature Medicine* 2025).
@@ -55,5 +55,4 @@ None added in Phase A (all 24 baseline entries preserved and upgraded to §2.2 s
 None — Phase A §2.4 authorized one-time synchronization of primer §1–§6 with the 19 corrections. Starting with the first weekly run, primer §1–§6 will remain read-only and any future discrepancies will be flagged here.
 
 ## Open questions for the owner
-1. Both `https://aperturagtx.com/` and `https://www.afar.org/tame-trial` drop automated HTTP clients (likely WAF/bot filtering). Confirm in your browser whether they load normally, or let me know if you prefer swapping them to alternate primary links (e.g., an AFAR/PubMed TAME design paper DOI or Apertura press release).
-2. In `ai_longevity_first_principles_primer.md`, would you like to keep the local-only `ai_longevity_reference.html` file in your folder or retire it now that `index.html` + `data/*.json` is the single live viewer?
+None — both WAF-filtered links (`aperturagtx.com`, `afar.org/tame-trial`) were confirmed working in browser and the legacy `ai_longevity_reference.html` file was removed.
